@@ -1,0 +1,339 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1"><link rel="shortcut icon" href="mono.jpg" /><title>
+	Board of Intermediate &amp; Secondary Education,Lahore
+</title>
+    <script type="text/javascript" src="student.js"></script>
+    <script type="text/javascript">
+        var CAPTCHA_STORAGE_KEY = "bise_captcha_code";
+
+        function generateCaptchaText(length) {
+            var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            var code = "";
+            for (var i = 0; i < length; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function renderCaptcha() {
+            var code = generateCaptchaText(6);
+            try {
+                sessionStorage.setItem(CAPTCHA_STORAGE_KEY, code);
+            } catch (e) {}
+
+            var canvas = document.getElementById("captchaCanvas");
+            if (!canvas || !canvas.getContext) {
+                return code;
+            }
+
+            var ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (var i = 0; i < 6; i++) {
+                ctx.strokeStyle = i % 2 === 0 ? "#c8e6c9" : "#cfd8dc";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+
+            ctx.font = "bold 24px Arial";
+            ctx.textBaseline = "middle";
+            for (var j = 0; j < code.length; j++) {
+                var x = 14 + j * 21;
+                var y = 25 + (Math.random() * 6 - 3);
+                var angle = (Math.random() * 0.24) - 0.12;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillStyle = "#000080";
+                ctx.fillText(code.charAt(j), 0, 0);
+                ctx.restore();
+            }
+
+            ctx.fillStyle = "#689f38";
+            for (var k = 0; k < 25; k++) {
+                ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+            }
+
+            return code;
+        }
+
+        function getExpectedCaptcha() {
+            try {
+                return sessionStorage.getItem(CAPTCHA_STORAGE_KEY) || "";
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function refreshCaptcha(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            renderCaptcha();
+            var txtCaptcha = document.getElementById("txtCaptcha");
+            if (txtCaptcha) {
+                txtCaptcha.value = "";
+                txtCaptcha.focus();
+            }
+            var lblError = document.getElementById("lblError");
+            if (lblError) {
+                lblError.innerText = "";
+            }
+            return false;
+        }
+
+        function Validate1() {
+            var rollno = document.getElementById("txtFormNo").value.trim();
+            var lblError = document.getElementById("lblError");
+            var txtCaptcha = document.getElementById("txtCaptcha");
+            var enteredCaptcha = (txtCaptcha.value || "").trim().toUpperCase();
+            var expectedCaptcha = getExpectedCaptcha().toUpperCase();
+
+            if (rollno === "") {
+                lblError.innerText = "Enter RollNo No Please";
+                return false;
+            }
+            if (!isInteger(rollno)) {
+                lblError.innerText = "Invalid RollNo No";
+                return false;
+            }
+            if (enteredCaptcha === "" || enteredCaptcha !== expectedCaptcha) {
+                lblError.innerText = "Invalid Captcha. Please try again.";
+                txtCaptcha.value = "";
+                renderCaptcha();
+                txtCaptcha.focus();
+                return false;
+            }
+
+            lblError.innerText = "";
+            return true;
+        }
+
+        function handleFormSubmit(event) {
+            if (!Validate1()) {
+                if (event) {
+                    event.preventDefault();
+                }
+                return false;
+            }
+
+            if (event) {
+                event.preventDefault();
+            }
+
+            onCaptchaSuccess();
+            return false;
+        }
+
+        function onCaptchaSuccess() {
+            var courseEl = document.querySelector('input[name="rdlistCourse"]:checked');
+            var course = courseEl ? courseEl.value : "SSC";
+            var rollNo = document.getElementById("txtFormNo").value.trim();
+            var examType = document.getElementById("ddlExamType").value;
+            var examYear = document.getElementById("ddlExamYear").value;
+            var lblError = document.getElementById("lblError");
+
+            var records = (typeof STUDENT_RECORDS !== "undefined" && Array.isArray(STUDENT_RECORDS))
+                ? STUDENT_RECORDS
+                : [];
+
+            var student = null;
+            for (var i = 0; i < records.length; i++) {
+                var r = records[i];
+                if (String(r.rollNo) === rollNo &&
+                    String(r.course).toUpperCase() === course.toUpperCase() &&
+                    String(r.examType) === examType &&
+                    String(r.year) === examYear) {
+                    student = r;
+                    break;
+                }
+            }
+
+            if (!student) {
+                lblError.innerText = "No record found for Roll No: " + rollNo;
+                renderCaptcha();
+                document.getElementById("txtCaptcha").value = "";
+                return;
+            }
+
+            lblError.innerText = "";
+            try {
+                sessionStorage.setItem("bise_selected_student", JSON.stringify(student));
+            } catch (e) {}
+
+            renderCaptcha();
+            document.getElementById("txtCaptcha").value = "";
+            window.location.href = "result.html?rollNo=" + encodeURIComponent(student.rollNo) +
+                "&course=" + encodeURIComponent(student.course) +
+                "&examType=" + encodeURIComponent(student.examType) +
+                "&year=" + encodeURIComponent(student.year);
+        }
+
+        function isInteger(s) {
+            var i;
+            for (i = 0; i < s.length; i++) {
+                var c = s.charAt(i);
+                if (((c < "0") || (c > "9"))) return false;
+            }
+            return true;
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+            renderCaptcha();
+        });
+    </script>
+    <style type="text/css">
+        .textBoxes { font-size: 16px; text-transform: uppercase; border-radius: 8px; color: Black; }
+        .style4 { height: 101px; width: 7%; }
+        .td { border-radius: 8px; background-color: #89B58B; color: black; border: 2px solid darkgreen; }
+        .button3 { border-radius: 8px; cursor: pointer; }
+        .button {
+            border: none; width: 180px; height: 45px; font-family: TimesNewRoman; font-size: 18px;
+            text-transform: uppercase; letter-spacing: 2.5px; font-weight: 500; color: white;
+            background-color: #1C4D24; border-radius: 5px; box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease 0s; cursor: pointer; outline: none;
+        }
+        .button:hover { background-color: #89B58B; box-shadow: 0px 15px 20px rgba(137, 181, 139, 1); color: #fff; transform: translateY(-7px); }
+        .radioButtonList input { opacity: 0; position: absolute; }
+        .radioButtonList input, .radioButtonList label { display: inline-block; vertical-align: middle; margin: 5px; cursor: pointer; }
+        .radioButtonList label { position: relative; font-size: 20px; }
+        .radioButtonList input + label:before {
+            content: ''; background: #1C4D24; border: 2px solid #ddd; display: inline-block;
+            vertical-align: middle; width: 20px; height: 20px; padding: 2px; line-height: 15px;
+            margin-right: 10px; text-align: center; border-radius: 50%;
+        }
+        .radioButtonList input:checked + label:before { content: '✓'; color: white; font-weight: bold; }
+        #form1 { text-align: center; }
+        .style9 { width: 352px; height: 101px; }
+        .style13 { height: 9px; }
+        .style16 { text-align: left; width: 90%; height: 17px; }
+        .style18 { text-align: left; width: 90%; height: 3px; }
+    </style>
+</head>
+<body style="background-color: #EAF1DD">
+    <form method="post" action="./" id="form1" onsubmit="return handleFormSubmit(event);">
+    <table width="500" align="center">
+        <tr>
+            <td class="style4">
+                &nbsp;<img src="mono.jpg" style="height: 100px; width: 127px; text-align: center;" />
+            </td>
+            <td style="font-size: 48px;" class="style9">
+                BISE LAHORE<center style="font-family: 'Times New Roman', Times, serif; font-size: small">
+                    Board of Intermediate and Secondary Education, Lahore</center>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <div id="Pnl1" class="td" style="background-color:#F2F2F2;border-color:#9EB060;border-style:Groove;height:510px;width:78%;">
+                    <table style="width: 73%; height: 360px" align="center" cellspacing="5">
+                        <tr>
+                            <td style="width: 80%; height: 26px; text-align: center;" align="left" colspan="2">
+                                <label id="lblHeading" style="color: #45824E; font-family: 'Times New Roman', Times, serif; font-size: x-large; font-weight: bold;">
+                                    Previous Results</label>
+                                <hr color="darkgreen" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80%; height: 26px; text-align: center;" align="left" colspan="2">
+                                <label id="lblError" style="color: Red; font-family: 'Times New Roman', Times, serif; font-size: large; font-weight: bold;"></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center" colspan="2" style="width: 80%; height: 26px;">
+                                <table id="rdlistCourse" class="radioButtonList">
+                                    <tr>
+                                        <td><input id="rdlistCourse_0" type="radio" name="rdlistCourse" value="SSC" checked="checked" /><label for="rdlistCourse_0">Matric</label></td>
+                                        <td><input id="rdlistCourse_1" type="radio" name="rdlistCourse" value="HSSC" /><label for="rdlistCourse_1">Intermediate</label></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" colspan="2" style="width: 80%; height: 26px"><hr color="darkgreen" /></td>
+                        </tr>
+                        <tr>
+                            <td class="td" style="font-weight: bold">RollNo:</td>
+                            <td class="style16"><input name="txtFormNo" type="text" maxlength="6" id="txtFormNo" class="textBoxes" autocomplete="off" style="width:100%;" /></td>
+                        </tr>
+                        <tr>
+                            <td class="td" style="font-weight: bold">ExamType</td>
+                            <td align="center" style="text-align: left" class="style13">
+                                <select name="ddlExamType" id="ddlExamType" class="textBoxes" style="width:100%;">
+                                    <option value="0">Supplementary</option>
+                                    <option value="1">Part-I (ANNUAL)</option>
+                                    <option value="2">Part-II (ANNUAL)</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td" style="font-weight: bold">Year:</td>
+                            <td class="style18">
+                                <select name="ddlExamYear" id="ddlExamYear" class="textBoxes" style="width:100%;">
+                                    <option value="2026">2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                    <option value="2014">2014</option>
+                                    <option value="2013">2013</option>
+                                    <option value="2012">2012</option>
+                                    <option value="2011">2011</option>
+                                    <option value="2010">2010</option>
+                                    <option value="2009">2009</option>
+                                    <option value="2008">2008</option>
+                                    <option value="2007">2007</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr id="TrCaptchaHeading">
+                            <td class="td" style="font-weight: bold">Enter Captcha:</td>
+                            <td class="style16"><input name="txtCaptcha" type="text" id="txtCaptcha" class="textBoxes" autocomplete="off" style="width:100%;" /></td>
+                        </tr>
+                        <tr id="TrCaptcha">
+                            <td colspan="2" style="text-align: center; padding: 10px;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;
+                                    padding: 8px; border: 2px solid #2e7d32; border-radius: 8px; background: #f1f8e9;
+                                    width: fit-content; margin: auto;">
+                                    <canvas id="captchaCanvas" width="150" height="50" aria-label="Captcha Image"
+                                        style="height:50px;width:150px;border: 1px solid #ccc; border-radius: 4px; background: #fff; padding: 2px;"></canvas>
+                                    <button type="button" name="btnRefreshCaptcha" id="btnRefreshCaptcha" class="button3"
+                                        onclick="return refreshCaptcha(event);"
+                                        style="width: 32px; height: 32px; font-size: 14px; border-radius: 50%;
+                                        background: #2e7d32; color: white; font-weight: bold; padding: 0;">⟳</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center; padding-top: 5px;">
+                                <hr color="darkgreen" style="margin: 10px 0;" />
+                                <input type="submit" name="Button1" value="View Result" id="Button1" class="button" style="font-size: 16px; font-weight: bold; padding: 8px 20px; border-radius: 8px;" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td id="lblError2" style="color: Red" colspan="2" align="center"></td>
+        </tr>
+    </table>
+    <center style="font-family: 'Times New Roman', Times, serif; font-size: x-small">
+        <label>Powered by: Board of Intermediate and Secondary Education, Lahore (COMPUTER SECTION)...</label>
+    </center>
+    </form>
+</body>
+</html>
