@@ -161,7 +161,7 @@
                                                 <label id="lblResultdate">15 Oct 2025</label>
                                             </td>
                                             <td style="width: 33%; text-align: center; vertical-align: top;">
-                                                <img id="imgQR" src="QRCodeHandler.ashx?data=https%3a%2f%2fresult.biselahore.com%2fQR%3dAEEIWIZGUSSSLNPYZ139633" style="height:106px;width:119px;display:block;margin:0 auto 4px auto;" alt="QR Code" />
+                                                <img id="imgQR" src="qr/qr860366.png" onerror="this.onerror=null; this.src='Images/mono.jpg';" style="height:106px;width:119px;display:block;margin:0 auto 4px auto;" alt="QR Code" />
                                                 <a href="https://www.biselahore.com" style="font-weight: bold; font-size: 13px;">https://www.biselahore.com</a>
                                             </td>
                                             <td style="width: 33%; text-align: center; vertical-align: bottom;">
@@ -302,6 +302,20 @@
             setText("lblFatherNIC", student.fatherCnic || "");
             setText("lblExamCenter", student.institution || "");
             setText("lblResultdate", student.resultDate || "");
+
+            var rollNo = String((student && student.rollNo) || getQueryParam("rollNo") || "").trim();
+            var imgQR = document.getElementById("imgQR");
+            if (imgQR) {
+                if (rollNo) {
+                    imgQR.onerror = function () {
+                        imgQR.onerror = null;
+                        imgQR.src = "Images/mono.jpg";
+                    };
+                    imgQR.src = "qr/qr" + rollNo + ".png";
+                } else {
+                    imgQR.src = "Images/mono.jpg";
+                }
+            }
 
             var hdPath = document.getElementById("hdPath");
             var imgDisplay = document.getElementById("imgDisplay");
