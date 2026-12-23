@@ -1,184 +1,575 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
-<head id="Head1"><link rel="shortcut icon" href="Images/mono.jpg" /><title>
-	Board of Intermediate & Secondary Education,Lahore
-</title>
+<head id="Head1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="Images/mono.jpg" />
+    <title>Board of Intermediate &amp; Secondary Education, Lahore</title>
     <script src="student.js" type="text/javascript"></script>
     <style type="text/css">
-       @media print {
-    .printOption, #recheck { display: none !important; }
-    @page { size: A4 portrait; margin: 10mm; }
-    body { font-family: "Times New Roman", serif !important; font-size: 10pt !important; }
-}
-        .style2 { font-size: x-large; text-align: center; }
-        .style4 { text-align: center; font-size: large; font-weight: 700; }
-        .style7 { text-align: left; width: 282px; }
-        .style11 { height: 52px; }
-        .style13 { width: 287px; }
-        .style14 { width: 283px; }
-        .style16 { font-size: 14pt; }
-        .style18 { width: 171px; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            overflow-x: hidden;
+        }
+
+        .sheet-wrapper {
+            position: relative;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 16px 22px 24px;
+            background: #ffffff;
+            z-index: 1;
+        }
+
+        .sheet-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('Images/back-logo.jpg');
+            background-position: center 56%;
+            background-repeat: no-repeat;
+            background-size: 360px auto;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sheet-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        #lblError {
+            color: #c62828;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            display: block;
+            min-height: 18px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .board-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            margin: 6px 0 12px;
+            text-transform: uppercase;
+        }
+
+        .top-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .meta-col {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .meta-col.right {
+            text-align: right;
+        }
+
+        .meta-underline {
+            font-weight: bold;
+            text-decoration: underline;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        .mono-wrap {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+
+        #ImgBoard {
+            height: 76px;
+            width: 86px;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        .exam-heading {
+            text-align: center;
+            margin: 6px 0 14px;
+            line-height: 1.45;
+        }
+
+        .exam-heading .sub-title {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .exam-heading .session-title {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .exam-heading .group-title {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .student-block {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .student-fields {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .field-left {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .field-label {
+            font-weight: bold;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .field-value {
+            text-decoration: underline;
+            word-break: break-word;
+        }
+
+        .field-id {
+            text-decoration: underline;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .photo-wrap {
+            flex: 0 0 auto;
+        }
+
+        #imgDisplay {
+            width: 108px;
+            height: 104px;
+            object-fit: cover;
+            border: 1px solid #999;
+            display: block;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #GridStudentData {
+            width: 100%;
+            border-collapse: collapse;
+            color: #000;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        #GridStudentData th,
+        #GridStudentData td {
+            border: 1px solid #000;
+            padding: 5px 6px;
+        }
+
+        #GridStudentData th {
+            background-color: #d9d9d9;
+            font-family: "Times New Roman", serif;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #GridStudentData td.col-max {
+            background-color: #e6e6e6;
+            text-align: center;
+        }
+
+        #GridStudentData td.col-center {
+            text-align: center;
+        }
+
+        .note-box {
+            margin-top: 14px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11.5px;
+            line-height: 1.38;
+        }
+
+        .note-box h4 {
+            margin: 0 0 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .note-box p {
+            margin: 0;
+        }
+
+        .footer-area {
+            margin-top: 14px;
+        }
+
+        .qr-center {
+            text-align: center;
+            margin: 8px 0 6px;
+        }
+
+        #imgQR {
+            width: 104px;
+            height: 104px;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .date-col {
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .site-col {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .site-col a {
+            color: #000;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+
+        .sign-col {
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .sign-col img {
+            height: 64px;
+            width: 96px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 2px;
+        }
+
+        .sign-label {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .printOption {
+            text-align: center;
+            margin: 18px auto 28px;
+            max-width: 820px;
+            padding: 0 16px;
+        }
+
         .btnStyle {
-            background: linear-gradient(135deg, #28a745, #218838); color: #fff !important; font-size: 18px;
-            font-weight: bold; border: none; border-radius: 30px; padding: 12px 30px; cursor: pointer;
-            text-transform: uppercase; transition: all 0.3s ease-in-out; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: #fff !important;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 24px;
+            padding: 10px 28px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
         }
-        .watermark-cell { position: relative; width: 60%; z-index: 1; }
-        .watermark-cell::before {
-            content: ""; position: absolute; inset: 0; background-image: url('Images/back-logo.jpg');
-            background-position: center center; background-repeat: no-repeat; background-size: 700px auto;
-            opacity: 0.12; pointer-events: none; z-index: -1;
+
+        @media (max-width: 768px) {
+            .sheet-wrapper {
+                padding: 10px 10px 16px;
+            }
+
+            .sheet-wrapper::before {
+                background-size: 250px auto;
+                background-position: center 58%;
+            }
+
+            .board-title {
+                font-size: 14px;
+                margin: 4px 0 8px;
+            }
+
+            .top-meta-row {
+                gap: 4px;
+            }
+
+            .meta-col {
+                font-size: 10.5px;
+            }
+
+            #ImgBoard {
+                height: 54px;
+                width: 60px;
+            }
+
+            .exam-heading .sub-title {
+                font-size: 10px;
+            }
+
+            .exam-heading .session-title,
+            .exam-heading .group-title {
+                font-size: 11px;
+            }
+
+            .student-block {
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+
+            .field-row {
+                flex-wrap: wrap;
+                gap: 2px 6px;
+                margin-bottom: 5px;
+                font-size: 10.5px;
+            }
+
+            .field-label {
+                font-size: 10.5px;
+            }
+
+            .field-id {
+                font-size: 10px;
+            }
+
+            #imgDisplay {
+                width: 74px;
+                height: 76px;
+            }
+
+            #GridStudentData {
+                font-size: 9px;
+            }
+
+            #GridStudentData th {
+                font-size: 8.5px;
+                padding: 4px 2px;
+            }
+
+            #GridStudentData td {
+                padding: 4px 3px;
+            }
+
+            .note-box {
+                font-size: 9.5px;
+                line-height: 1.32;
+            }
+
+            #imgQR {
+                width: 82px;
+                height: 82px;
+            }
+
+            .footer-bottom {
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .date-col {
+                font-size: 10px;
+            }
+
+            .site-col {
+                order: 3;
+                flex-basis: 100%;
+                font-size: 10.5px;
+                margin-top: 2px;
+            }
+
+            .sign-col img {
+                height: 46px;
+                width: 74px;
+            }
+
+            .sign-label {
+                font-size: 9.5px;
+            }
         }
+
         @media print {
-            .watermark-cell::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; opacity: 0.12; }
+            .printOption,
+            #recheck {
+                display: none !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+
+            body {
+                font-family: "Times New Roman", serif !important;
+                font-size: 10pt !important;
+                overflow: visible;
+            }
+
+            .sheet-wrapper {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .sheet-wrapper::before {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                opacity: 0.14;
+            }
         }
     </style>
 </head>
 <body>
     <form method="post" action="./RollSlip.aspx" id="form1">
-        <div id="pnlRollSlip">
+        <div id="pnlRollSlip" class="sheet-wrapper">
             <input name="hdrollno1" type="hidden" id="hdrollno1" />
-            <table cellspacing="0" cellpadding="0">
-                <tr>
-                    <td style="width: 20%"></td>
-                    <td class="watermark-cell">
-                        <table width="100%" cellspacing="0" cellpadding="0">
-                            <tr>
-                                <td colspan="3"><label id="lblError" style="color: Red; font-family: Arial Black; font-weight: bold"><br /></label></td>
-                            </tr>
-                            <tr>
-                                <td colspan="3" class="style2" style="text-align: center; font-size: 16pt; font-family: 'Times New Roman'; font-weight: bold;">
-                                    BOARD OF INTERMEDIATE & SECONDARY EDUCATION, LAHORE
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="3" style="text-align: center;">
-                                    <div style="width: 100%; text-align: center; margin: 0 auto;">
-                                        <table style="margin: 0 auto; border-collapse: collapse;">
-                                            <tr>
-                                                <td class="style7">&nbsp;</td>
-                                                <td rowspan="3" style="width:120px; text-align:center; vertical-align:middle;">
-                                                    <img id="ImgBoard" src="Images/mono.jpg" style="height:84px;width:95px;display:block; margin:0 auto;" />
-                                                </td>
-                                                <td class="style14">&nbsp;</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="style7">
-                                                    <label id="lblRollNo0" style="font-weight: bold;">Roll No:</label>&nbsp;&nbsp;&nbsp;
-                                                    <label id="lblRollNoval" style="font-weight: bold; font-size: large; text-decoration: underline;">860366</label>
-                                                </td>
-                                                <td class="style14" style="text-align: right;">
-                                                    <div style="display: inline-block; text-align: left;">
-                                                        <div style="white-space: nowrap;">
-                                                            <label style="display: inline-block; width: 120px;">Registration No:</label>
-                                                            <label id="lblRegNum" style="font-weight: bold; text-decoration: underline;">50049-2213-2024</label>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr><td class="style7">&nbsp;</td><td class="style14">&nbsp;</td></tr>
-                                            <tr><td colspan="3" class="style16" style="text-align: center;"><strong style="font-size: 11pt;">PROVISIONAL RESULT INTIMATION</strong></td></tr>
-                                            <tr>
-                                                <td colspan="3" style="text-align: center; font-family: 'Times New Roman'; font-size: 12pt; font-weight: bold;">
-                                                    <label id="lblSession">INTERMEDIATE (PART I) EXAMINATION,<u>2025</u></label>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="3" class="style4" style="text-align: center; font-size: 12pt; font-family: 'Times New Roman';">
-                                                    <label id="Label2"><strong>GROUP:</strong></label>
-                                                    <label id="lblGroup" style="text-decoration: underline;">HUMANITIES</label>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" class="style11">
-                                    <table style="width: 100%; font-size: 15px; font-family: 'Times New Roman', Times, serif;" cellspacing="8" cellpadding="0">
-                                        <tr>
-                                            <td style="text-align: left; font-family: 'Times New Roman'; white-space: nowrap;" class="style18">
-                                                <span style="font-size: 13pt; font-weight: bold;">NAME:</span>
-                                            </td>
-                                            <td style="text-align: left; font-family: 'Times New Roman'; white-space: nowrap;">
-                                                <label id="Name" style="text-decoration: underline; white-space: nowrap; font-weight: normal;">ZAINAB JABBAR</label>
-                                            </td>
-                                            <td style="text-align: right; font-size: 11pt; font-family: 'Times New Roman'; white-space: nowrap;">
-                                                <label id="lblBFARM" style="text-decoration: underline; white-space: nowrap; font-weight: normal;">35202-9775100-2</label>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left; font-family: 'Times New Roman'; white-space: nowrap;" class="style18">
-                                                <span style="font-size: 13pt; font-weight: bold;">FATHER'S NAME:</span>
-                                            </td>
-                                            <td>
-                                                <label id="lblFatherName" style="font-size: 11pt; text-decoration: underline; white-space: nowrap; font-weight: normal;">SHEIKH ABDUL JABBAR</label>
-                                            </td>
-                                            <td style="text-align: right; font-size: 11pt; font-family: 'Times New Roman'; white-space: nowrap;">
-                                                <label id="lblFatherNIC" style="text-decoration: underline; white-space: nowrap; font-weight: normal;">35202-4420723-7</label>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="text-align: left; font-family: 'Times New Roman'; vertical-align: top; white-space: nowrap;" class="style18">
-                                                <span style="font-size: 13pt; font-weight: bold;">INSTITUTION / DISTRICT:</span>
-                                            </td>
-                                            <td colspan="2">
-                                                <label id="lblExamCenter" style="font-size: 11pt; text-decoration: underline; white-space: normal; font-weight: normal;">GOVT.ASSOCIATE COLLEGE FOR WOMEN, DATA NAGAR, LAHORE</label>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                                <td align="right">
-                                    <input type="hidden" name="hdPath" id="hdPath" value="Images/252514.jpg" />
-                                    <img id="imgDisplay" src="Images/252514.jpg" alt="Pic" style="width: 124px; height: 114px" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="3">
-                                    <table cellspacing="0" rules="all" id="GridStudentData" style="color:Black;border-color:Black;border-width:1px;border-style:solid;font-family:Arial;width:100%;border-collapse:collapse;"></table>
-                                    <br />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="3">
-                                    <table id="tbl" width="100%" style="font-family: 'Times New Roman', Times, serif; font-size: 13px; margin-top: 8px;" cellspacing="0" cellpadding="0">
-                                        <tr>
-                                            <td colspan="3" style="line-height: 1.45;">
-                                                <h4 style="margin: 6px 0 4px 0; font-size: 14px;">NOTE:</h4>
-                                                <p style="margin: 0 0 10px 0;">
-                                                    (i)This provisional result intimation is issued as a notice only, errors and omissions excepted.
-                                                    <u>If any discrepancy is found in the Result Intimation, may contact with the Board within 30 days after declaration of the result.</u><br />
-                                                    (ii) If the result intimation is lost, interim result intimation can be obtained by the candidate on payment of prescribed fee.<br />
-                                                    (iii) Candidate intending to apply for re-checking of his/her paper/s may apply Online within 15 days after declaration of the result.<br />
-                                                    (iv) The student who fails or obtains less than 33% marks in one or more subjects or remains absent in Part-I (Class-XI) Examination, may be re-admitted in Part-I with the changed/same combination of subjects/group in the same or in any other institution. However, the passed candidate will get re-admission after cancellation of his result from the Board with an undertaking on stamp paper that he never appeared in Intermediate Part-II Examination. He will not be entitled for the position at any stage. Position will be right of those candidates who admitted first time in the institution.
-                                                </p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 34%; vertical-align: bottom; padding-bottom: 6px; white-space: nowrap;">
-                                                <label id="Label1"><strong>Result Decleared On:</strong></label>
-                                                &nbsp;&nbsp;&nbsp;
-                                                <label id="lblResultdate">15 Oct 2025</label>
-                                            </td>
-                                            <td style="width: 33%; text-align: center; vertical-align: top;">
-                                                <img id="imgQR" src="qr/qr860366.png" onerror="this.onerror=null; this.src='Images/mono.jpg';" style="height:106px;width:106px;display:block;margin:0 auto 4px auto;" alt="QR Code" />
-                                                <a href="https://biselahore.results.net.pk/v.html" style="font-weight: bold; font-size: 13px;">https://biselahore.results.net.pk</a>
-                                            </td>
-                                            <td style="width: 33%; text-align: center; vertical-align: bottom;">
-                                                <img src="Images/signtouseef.jpeg" style="height: 98px; width: 98px; display: block; margin: 0 auto;" alt="" />
-                                                <label style="font-weight: bold; font-family: Arial; font-size: 12px">Controller of Examinations</label>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td style="width: 20%"></td>
-                </tr>
-            </table>
+            <div class="sheet-content">
+                <label id="lblError"></label>
+
+                <div class="board-title">
+                    BOARD OF INTERMEDIATE &amp; SECONDARY EDUCATION, LAHORE
+                </div>
+
+                <div class="top-meta-row">
+                    <div class="meta-col">
+                        <label id="lblRollNo0" style="font-weight: bold;">Roll No:</label>
+                        <label id="lblRollNoval" class="meta-underline">860366</label>
+                    </div>
+                    <div class="mono-wrap">
+                        <img id="ImgBoard" src="Images/mono.jpg" alt="BISE Lahore Logo" />
+                    </div>
+                    <div class="meta-col right">
+                        <label style="font-weight: bold;">Registration No:</label>
+                        <label id="lblRegNum" class="meta-underline">50049-2213-2024</label>
+                    </div>
+                </div>
+
+                <div class="exam-heading">
+                    <div class="sub-title">PROVISIONAL RESULT INTIMATION</div>
+                    <div class="session-title">
+                        <label id="lblSession">INTERMEDIATE (PART I) EXAMINATION, <u>2025</u></label>
+                    </div>
+                    <div class="group-title">
+                        <label id="Label2">GROUP:</label>
+                        <label id="lblGroup" style="text-decoration: underline;">HUMANITIES</label>
+                    </div>
+                </div>
+
+                <div class="student-block">
+                    <div class="student-fields">
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">NAME:</span>
+                                <label id="Name" class="field-value">ZAINAB JABBAR</label>
+                            </div>
+                            <label id="lblBFARM" class="field-id">35202-9775100-2</label>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">FATHER'S NAME:</span>
+                                <label id="lblFatherName" class="field-value">SHEIKH ABDUL JABBAR</label>
+                            </div>
+                            <label id="lblFatherNIC" class="field-id">35202-4420723-7</label>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">INSTITUTION / DISTRICT:</span>
+                                <label id="lblExamCenter" class="field-value">GOVT.ASSOCIATE COLLEGE FOR WOMEN, DATA NAGAR, LAHORE</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="photo-wrap">
+                        <input type="hidden" name="hdPath" id="hdPath" value="Images/252514.jpg" />
+                        <img id="imgDisplay" src="Images/252514.jpg" alt="Pic" />
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table cellspacing="0" rules="all" id="GridStudentData"></table>
+                </div>
+
+                <div class="note-box">
+                    <h4>NOTE:</h4>
+                    <p>
+                        (i)This provisional result intimation is issued as a notice only, errors and omissions excepted.
+                        <u>If any discrepancy is found in the Result Intimation, may contact with the Board within 30 days after declaration of the result.</u><br />
+                        (ii) If the result intimation is lost, interim result intimation can be obtained by the candidate on payment of prescribed fee.<br />
+                        (iii) Candidate intending to apply for re-checking of his/her paper/s may apply Online within 15 days after declaration of the result.<br />
+                        (iv) The student who fails or obtains less than 33% marks in one or more subjects or remains absent in Part-I (Class-XI) Examination, may be re-admitted in Part-I with the changed/same combination of subjects/group in the same or in any other institution. However, the passed candidate will get re-admission after cancellation of his result from the Board with an undertaking on stamp paper that he never appeared in Intermediate Part-II Examination. He will not be entitled for the position at any stage. Position will be right of those candidates who admitted first time in the institution.
+                    </p>
+                </div>
+
+                <div class="footer-area">
+                    <div class="qr-center">
+                        <img id="imgQR" src="qr/qr.png" alt="QR Code" />
+                    </div>
+
+                    <div class="footer-bottom">
+                        <div class="date-col">
+                            <label id="Label1"><strong>Result Decleared On:</strong></label>
+                            <label id="lblResultdate">15 Oct 2025</label>
+                        </div>
+
+                        <div class="site-col">
+                            <a href="https://biselahore.results.net.pk/v.html">https://biselahore.results.net.pk</a>
+                        </div>
+
+                        <div class="sign-col">
+                            <img src="Images/signtouseef.jpeg" alt="Controller Signature" />
+                            <div class="sign-label">Controller of Examinations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="printOption" style="text-align: center; margin-top: 20px; border-top: 2px solid darkgreen; padding: 14px 0;">
+
+        <div class="printOption">
+            <hr color="darkgreen" />
             <input type="button" value="Print" onclick="window.print(); return false;" id="btnPrint" class="btnStyle" />
         </div>
     </form>
@@ -226,42 +617,84 @@
             return null;
         }
 
+        function appendCell(row, text, className) {
+            var td = document.createElement("td");
+            if (className) td.className = className;
+            td.textContent = text;
+            row.appendChild(td);
+            return td;
+        }
+
         function renderSubjectsTable(student) {
             var grid = document.getElementById("GridStudentData");
             if (!grid) return;
 
-            var subjects = Array.isArray(student.subjects) ? student.subjects : [];
-            var html = '<tr style="background-color:#CCCCCC;font-family:Times New Roman;font-size:10pt;font-weight:bold;">' +
-                '<th scope="col">NAME OF SUBJECT</th>' +
-                '<th scope="col">MAX. MARKS</th>' +
-                '<th scope="col">MARKS OBTAINED</th>' +
-                '<th scope="col" style="height:35px;">RELATIVE GRADE</th>' +
-                '<th scope="col">PERCENTILE SCORE</th>' +
-                '<th scope="col">RESULT STATUS</th>' +
-                '</tr>';
-
-            for (var i = 0; i < subjects.length; i++) {
-                var s = subjects[i];
-                html += '<tr style="font-family:Times New Roman;font-size:10pt;font-weight:normal;height:30px;">' +
-                    '<td style="font-family:Arial;width:300px;">' + (s.name || "") + '</td>' +
-                    '<td align="center" style="background-color:#CCCCCC;font-family:Arial;width:20px;">' + (s.maxMarks || "") + '</td>' +
-                    '<td align="center" style="font-family:Arial;width:20px;">' + (s.obtained || "") + '</td>' +
-                    '<td align="center" style="font-family:Arial;width:20px;">' + (s.grade || "-") + '</td>' +
-                    '<td align="center" style="font-family:Arial;width:20px;">' + (s.percentile || "-") + '</td>' +
-                    '<td align="center" style="font-family:Arial;width:150px;">' + (s.status || "") + '</td>' +
-                    '</tr>';
+            while (grid.firstChild) {
+                grid.removeChild(grid.firstChild);
             }
 
-            html += '<tr style="font-family:Times New Roman;font-size:10pt;font-weight:normal;height:30px;">' +
-                '<td style="font-family:Arial;width:300px;">&nbsp;</td>' +
-                '<td align="center" style="background-color:#CCCCCC;font-family:Arial;width:20px;">' + (student.totalMarks || "&nbsp;") + '</td>' +
-                '<td align="center" style="font-family:Arial;width:20px;">TOTAL: ' + (student.obtainedMarks || "") + '</td>' +
-                '<td align="center" style="font-family:Arial;width:20px;">' + (student.grade || "&nbsp;") + '</td>' +
-                '<td align="center" style="font-family:Arial;width:20px;">&nbsp;</td>' +
-                '<td align="center" style="font-family:Arial;width:150px;">' + (student.status || "") + '</td>' +
-                '</tr>';
+            var tbody = document.createElement("tbody");
+            var headerRow = document.createElement("tr");
+            var headers = [
+                "NAME OF SUBJECT",
+                "MAX. MARKS",
+                "MARKS OBTAINED",
+                "RELATIVE GRADE",
+                "PERCENTILE SCORE",
+                "RESULT STATUS"
+            ];
 
-            grid.innerHTML = html;
+            for (var h = 0; h < headers.length; h++) {
+                var th = document.createElement("th");
+                th.scope = "col";
+                th.textContent = headers[h];
+                headerRow.appendChild(th);
+            }
+            tbody.appendChild(headerRow);
+
+            var subjects = Array.isArray(student.subjects) ? student.subjects : [];
+            for (var i = 0; i < subjects.length; i++) {
+                var s = subjects[i];
+                var row = document.createElement("tr");
+                appendCell(row, s.name || "");
+                appendCell(row, s.maxMarks || "", "col-max");
+                appendCell(row, s.obtained || "", "col-center");
+                appendCell(row, s.grade || "-", "col-center");
+                appendCell(row, s.percentile || "-", "col-center");
+                appendCell(row, s.status || "", "col-center");
+                tbody.appendChild(row);
+            }
+
+            var totalRow = document.createElement("tr");
+            appendCell(totalRow, "");
+            appendCell(totalRow, student.totalMarks || "", "col-max");
+            appendCell(totalRow, "TOTAL: " + (student.obtainedMarks || ""), "col-center");
+            appendCell(totalRow, student.grade || "", "col-center");
+            appendCell(totalRow, "", "col-center");
+            appendCell(totalRow, student.status || "", "col-center");
+            tbody.appendChild(totalRow);
+
+            grid.appendChild(tbody);
+        }
+
+        function setSessionLabel(lblSession, student) {
+            if (!lblSession) return;
+            var courseTitle = String(student.course || "").toUpperCase() === "SSC" ? "MATRIC" : "INTERMEDIATE";
+            var sessionText = student.sessionLabel || (courseTitle + " (" + getExamTypeText(student.examType) + ") EXAMINATION, " + (student.year || ""));
+
+            while (lblSession.firstChild) {
+                lblSession.removeChild(lblSession.firstChild);
+            }
+
+            var match = sessionText.match(/^(.*?)(\d{4})$/);
+            if (match) {
+                lblSession.appendChild(document.createTextNode(match[1]));
+                var u = document.createElement("u");
+                u.textContent = match[2];
+                lblSession.appendChild(u);
+            } else {
+                lblSession.textContent = sessionText;
+            }
         }
 
         function populateResult() {
@@ -270,7 +703,12 @@
 
             if (!student) {
                 if (lblError) {
-                    lblError.innerHTML = 'No record found. <a href="biselahore-v2.html">Go back to search</a>';
+                    lblError.textContent = "";
+                    lblError.appendChild(document.createTextNode("No record found. "));
+                    var link = document.createElement("a");
+                    link.href = "biselahore-v2.html";
+                    link.textContent = "Go back to search";
+                    lblError.appendChild(link);
                 }
                 return;
             }
@@ -278,7 +716,7 @@
             var setText = function (id, val) {
                 var el = document.getElementById(id);
                 if (el && val !== undefined && val !== null) {
-                    el.innerText = val;
+                    el.textContent = val;
                 }
             };
 
@@ -288,12 +726,7 @@
             setText("lblRollNoval", student.rollNo || "");
             setText("lblRegNum", student.regNo || "N/A");
 
-            var lblSession = document.getElementById("lblSession");
-            if (lblSession) {
-                var courseTitle = String(student.course).toUpperCase() === "SSC" ? "MATRIC" : "INTERMEDIATE";
-                var sessionText = student.sessionLabel || (courseTitle + " (" + getExamTypeText(student.examType) + ") EXAMINATION, " + (student.year || ""));
-                lblSession.innerHTML = sessionText.replace(/(\d{4})$/, "<u>$1</u>");
-            }
+            setSessionLabel(document.getElementById("lblSession"), student);
 
             setText("lblGroup", student.group || "GENERAL");
             setText("Name", student.name || "");
@@ -303,18 +736,10 @@
             setText("lblExamCenter", student.institution || "");
             setText("lblResultdate", student.resultDate || "");
 
-            var rollNo = String((student && student.rollNo) || getQueryParam("rollNo") || "").trim();
             var imgQR = document.getElementById("imgQR");
             if (imgQR) {
-                if (rollNo) {
-                    imgQR.onerror = function () {
-                        imgQR.onerror = null;
-                        imgQR.src = "Images/mono.jpg";
-                    };
-                    imgQR.src = "qr/qr" + rollNo + ".png";
-                } else {
-                    imgQR.src = "Images/mono.jpg";
-                }
+                imgQR.onerror = null;
+                imgQR.src = "qr/qr.png";
             }
 
             var hdPath = document.getElementById("hdPath");
