@@ -475,25 +475,25 @@
                 <div class="top-meta-row">
                     <div class="meta-col">
                         <label id="lblRollNo0" style="font-weight: bold;">Roll No:</label>
-                        <label id="lblRollNoval" class="meta-underline">860366</label>
+                        <label id="lblRollNoval" class="meta-underline"></label>
                     </div>
                     <div class="mono-wrap">
                         <img id="ImgBoard" src="Images/mono.jpg" alt="BISE Lahore Logo" />
                     </div>
                     <div class="meta-col right">
                         <label style="font-weight: bold;">Registration No:</label>
-                        <label id="lblRegNum" class="meta-underline">50049-2213-2024</label>
+                        <label id="lblRegNum" class="meta-underline"></label>
                     </div>
                 </div>
 
                 <div class="exam-heading">
                     <div class="sub-title">PROVISIONAL RESULT INTIMATION</div>
                     <div class="session-title">
-                        <label id="lblSession">INTERMEDIATE (PART I) EXAMINATION, <u>2025</u></label>
+                        <label id="lblSession"></label>
                     </div>
                     <div class="group-title">
                         <label id="Label2">GROUP:</label>
-                        <label id="lblGroup" style="text-decoration: underline;">HUMANITIES</label>
+                        <label id="lblGroup" style="text-decoration: underline;"></label>
                     </div>
                 </div>
 
@@ -502,30 +502,30 @@
                         <div class="field-row">
                             <div class="field-left">
                                 <span class="field-label">NAME:</span>
-                                <label id="Name" class="field-value">ZAINAB JABBAR</label>
+                                <label id="Name" class="field-value"></label>
                             </div>
-                            <label id="lblBFARM" class="field-id">35202-9775100-2</label>
+                            <label id="lblBFARM" class="field-id"></label>
                         </div>
 
                         <div class="field-row">
                             <div class="field-left">
                                 <span class="field-label">FATHER'S NAME:</span>
-                                <label id="lblFatherName" class="field-value">SHEIKH ABDUL JABBAR</label>
+                                <label id="lblFatherName" class="field-value"></label>
                             </div>
-                            <label id="lblFatherNIC" class="field-id">35202-4420723-7</label>
+                            <label id="lblFatherNIC" class="field-id"></label>
                         </div>
 
                         <div class="field-row">
                             <div class="field-left">
                                 <span class="field-label">INSTITUTION / DISTRICT:</span>
-                                <label id="lblExamCenter" class="field-value">GOVT.ASSOCIATE COLLEGE FOR WOMEN, DATA NAGAR, LAHORE</label>
+                                <div id="lblExamCenter" class="field-value"></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="photo-wrap">
-                        <input type="hidden" name="hdPath" id="hdPath" value="Images/252514.jpg" />
-                        <img id="imgDisplay" src="Images/252514.jpg" alt="Pic" />
+                        <input type="hidden" name="hdPath" id="hdPath" value="" />
+                        <img id="imgDisplay" src="" alt="Pic" />
                     </div>
                 </div>
 
@@ -552,7 +552,7 @@
                     <div class="footer-bottom">
                         <div class="date-col">
                             <label id="Label1"><strong>Result Decleared On:</strong></label>
-                            <label id="lblResultdate">15 Oct 2025</label>
+                            <label id="lblResultdate"></label>
                         </div>
 
                         <div class="site-col">
@@ -606,13 +606,6 @@
                     return r;
                 }
             }
-
-            try {
-                var raw = sessionStorage.getItem("bise_selected_student");
-                if (raw) {
-                    return JSON.parse(raw);
-                }
-            } catch (e) {}
 
             return null;
         }
@@ -697,6 +690,24 @@
             }
         }
 
+        function setExamCenterLines(student) {
+            var examEl = document.getElementById("lblExamCenter");
+            if (!examEl) return;
+
+            while (examEl.firstChild) {
+                examEl.removeChild(examEl.firstChild);
+            }
+
+            var lines = [student.name, student.fatherName, student.institution];
+            for (var i = 0; i < lines.length; i++) {
+                if (lines[i]) {
+                    var div = document.createElement("div");
+                    div.textContent = lines[i];
+                    examEl.appendChild(div);
+                }
+            }
+        }
+
         function populateResult() {
             var student = findStudentRecord();
             var lblError = document.getElementById("lblError");
@@ -704,7 +715,7 @@
             if (!student) {
                 if (lblError) {
                     lblError.textContent = "";
-                    lblError.appendChild(document.createTextNode("No record found. "));
+                    lblError.appendChild(document.createTextNode("No record found in student.js. "));
                     var link = document.createElement("a");
                     link.href = "biselahore-v2.html";
                     link.textContent = "Go back to search";
@@ -713,10 +724,12 @@
                 return;
             }
 
+            if (lblError) lblError.textContent = "";
+
             var setText = function (id, val) {
                 var el = document.getElementById(id);
-                if (el && val !== undefined && val !== null) {
-                    el.textContent = val;
+                if (el) {
+                    el.textContent = (val !== undefined && val !== null) ? val : "";
                 }
             };
 
@@ -729,11 +742,11 @@
             setSessionLabel(document.getElementById("lblSession"), student);
 
             setText("lblGroup", student.group || "GENERAL");
-            setText("Name", student.name || "");
+            setText("Name", "");
             setText("lblBFARM", student.cnic || "");
-            setText("lblFatherName", student.fatherName || "");
+            setText("lblFatherName", "");
             setText("lblFatherNIC", student.fatherCnic || "");
-            setText("lblExamCenter", student.institution || "");
+            setExamCenterLines(student);
             setText("lblResultdate", student.resultDate || "");
 
             var imgQR = document.getElementById("imgQR");
@@ -744,10 +757,8 @@
 
             var hdPath = document.getElementById("hdPath");
             var imgDisplay = document.getElementById("imgDisplay");
-            if (student.photo) {
-                if (hdPath) hdPath.value = student.photo;
-                if (imgDisplay) imgDisplay.src = student.photo;
-            }
+            if (hdPath) hdPath.value = student.photo || "";
+            if (imgDisplay) imgDisplay.src = student.photo || "";
 
             renderSubjectsTable(student);
         }
