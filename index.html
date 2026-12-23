@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BISE Lahore | Board of Intermediate &amp; Secondary Education, Lahore</title>
+  <meta name="description" content="Official website of the Board of Intermediate &amp; Secondary Education, Lahore — examinations, results, registrations, and student services.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --font-poppins: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --surface-brand: #072c6b;
+      --page-bg-image: url("./image_40cd33.jpg");
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-poppins);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-poppins);
+      background-image:
+        linear-gradient(180deg, rgba(248, 250, 252, 0.90) 0%, rgba(239, 246, 255, 0.88) 50%, rgba(248, 250, 252, 0.94) 100%),
+        var(--page-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-poppins);
+      font-weight: 700;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .hero-slide.is-active {
+      z-index: 10;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hero-slide:not(.is-active) {
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 20;
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .news-marquee-mask {
+      -webkit-mask-image: linear-gradient(transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    @keyframes newsScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .news-marquee-track {
+      animation: newsScroll 28s linear infinite;
+    }
+
+    .news-marquee-mask:hover .news-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .bg-surface-brand {
+      background-color: var(--surface-brand);
+    }
+
+    .sidebar-pill {
+      width: 48px;
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-link:hover .sidebar-pill,
+    .sidebar-link:focus-visible .sidebar-pill {
+      width: 215px;
+    }
+
+    .sidebar-label {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .sidebar-link:hover .sidebar-label,
+    .sidebar-link:focus-visible .sidebar-label {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="relative border-b border-blue-700/20 bg-[linear-gradient(90deg,rgba(224,242,254,0.95)_0%,rgba(191,219,254,0.95)_45%,rgba(219,234,254,0.95)_100%)] text-slate-900">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-5 py-3 sm:px-8 lg:px-10 xl:px-12">
+      <p class="min-w-0 flex-1 truncate text-sm font-medium">
+        Important Announcements
+        <span class="ml-2 hidden shrink-0 items-center rounded-full bg-blue-700 px-2.5 py-0.5 text-xs font-medium text-white sm:inline-flex">New</span>
+      </p>
+      <a href="/notifications" class="shrink-0 text-sm font-semibold text-blue-700 hover:underline">View all</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-400/75 bg-[linear-gradient(95deg,rgba(203,213,225,0.97)_0%,rgba(147,197,253,0.93)_45%,rgba(186,230,253,0.96)_100%)] shadow-[0_10px_35px_-20px_rgba(30,64,175,0.42)] backdrop-blur-md">
+    <div class="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-5 py-3 text-slate-900 sm:px-8 lg:h-24 lg:px-10 xl:px-12">
+      <a class="flex shrink-0 items-center gap-3.5" href="/">
+        <img alt="BISE Lahore crest" width="40" height="50" class="h-[3.3rem] w-auto brightness-[0.55] contrast-125 saturate-75 lg:h-[3.85rem]" src="https://data.biselahore.com/dt/brand/BISE_Logo_G.png">
+        <span class="flex flex-col leading-tight">
+          <span class="text-[23px] font-semibold tracking-tight text-slate-900 sm:text-[30px]">BISE Lahore</span>
+          <span class="hidden text-sm text-slate-700 sm:block sm:text-[18px]">Board of Intermediate &amp; Secondary Education</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex">
+        <a class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-base font-medium text-slate-800 transition-colors hover:bg-white/75 hover:text-slate-950" href="#quick-services">E-Services</a>
+        <a class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-base font-medium text-slate-800 transition-colors hover:bg-white/75 hover:text-slate-950" href="#online-systems">Online Systems</a>
+        <a class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-base font-medium text-slate-800 transition-colors hover:bg-white/75 hover:text-slate-950" href="#glance">Quick Access</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="searchToggle" aria-label="Open search" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-800 transition-colors hover:bg-white/75 hover:text-slate-950">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path></svg>
+        </button>
+        <button type="button" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-800 transition-colors hover:bg-white/75 hover:text-slate-950 lg:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="searchBarWrap" class="hidden border-t border-slate-300/80 bg-white/90 px-5 py-2.5 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 sm:px-8 lg:px-10 xl:px-12">
+        <input id="siteSearchInput" type="search" placeholder="Search services, portals, or news..." class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-blue-600">
+      </div>
+    </div>
+
+    <nav aria-label="Secondary" class="hidden border-t border-slate-400/70 bg-slate-100/85 lg:block">
+      <div class="mx-auto flex h-11 w-full max-w-7xl items-center justify-between gap-1 px-5 sm:px-8 lg:px-10 xl:px-12">
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/">Home</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/about">About Us</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/administration">Administration</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="https://result.biselahore.com/">Online Results</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="http://challan.biselahore.com/">Print Challan</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/downloads">Downloads</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/notifications">Notifications</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/contact">Contact Us</a>
+        <a class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium text-slate-800 hover:bg-white/80 hover:text-slate-950" href="/faqs">FAQs</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div id="mobileNavBackdrop" class="fixed inset-0 bg-slate-950/45 backdrop-blur-xs"></div>
+    <nav class="fixed top-0 right-0 flex h-full w-72 max-w-[85vw] flex-col bg-white p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <span class="text-sm font-semibold text-slate-900">Menu</span>
+        <button type="button" id="mobileMenuClose" aria-label="Close navigation menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="mt-4 flex flex-col gap-1 text-sm font-medium text-slate-800">
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/">Home</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/about">About Us</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/administration">Administration</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="https://result.biselahore.com/">Online Results</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="http://challan.biselahore.com/">Print Challan</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/downloads">Downloads</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/notifications">Notifications</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/contact">Contact Us</a>
+        <a class="rounded-lg px-3 py-2.5 hover:bg-slate-100" href="/faqs">FAQs</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Carousel (Static initial slide guaranteed visible) -->
+    <section aria-roledescription="carousel" aria-label="BISE Lahore highlights" class="group relative h-[calc(100svh-10rem)] min-h-[560px] w-full overflow-hidden bg-neutral-900 lg:h-[calc(100svh-14rem)]">
+      <div id="heroSlides" class="relative h-full w-full">
+        <div class="hero-slide is-active">
+<img src="https://data.biselahore.com/dt/hero/slide1.jpg" alt="Your Academic Journey Starts Here." class="absolute inset-0 h-full w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15"></div>
+          <div class="hero-copy flex h-full items-center">
+            <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+              <div class="max-w-2xl">
+                <p class="text-sm font-semibold tracking-[0.16em] text-white/90 uppercase sm:text-base">Board of Intermediate &amp; Secondary Education, Lahore</p>
+                <h1 class="mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">Your Academic Journey Starts Here.</h1>
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">Admissions, registrations, migration, certificates, and student services — all in one place.</p>
+                <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <a href="https://result.biselahore.com/" class="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-blue-700 px-8 text-base font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-800">Verification →</a>
+                  <a href="https://biselahore.com/about" class="inline-flex h-14 items-center justify-center rounded-xl border border-white/40 bg-white/10 px-8 text-base font-medium text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20">Learn More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="prevSlide" aria-label="Previous slide" class="absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:left-6 lg:left-10">‹</button>
+      <button type="button" id="nextSlide" aria-label="Next slide" class="absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:right-6 lg:right-10">›</button>
+      <div id="heroDots" class="absolute inset-x-0 bottom-6 z-30 flex items-center justify-center gap-2.5 sm:bottom-8"></div>
+    </section>
+
+    <!-- E-Services -->
+    <section id="quick-services" class="relative isolate scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,rgba(238,242,255,0.85),rgba(248,250,252,0.88)),var(--page-bg-image)] bg-cover bg-center py-10 md:py-12 lg:py-16">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold tracking-[0.08em] text-blue-700 uppercase">Explore</p>
+          <h2 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">E-Services</h2>
+          <p class="mt-5 text-lg leading-relaxed text-slate-600">Fast access to student services, record corrections, and online requests — just one click away.</p>
+        </div>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/attestation" class="flex min-h-60 flex-col rounded-[1.55rem] border border-slate-200/90 bg-white/95 px-5 py-5 shadow-sm">
+            <h3 class="mt-2 text-[1.05rem] font-semibold text-slate-900">Attestation</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Get your result card or certificate officially attested by BISE Lahore authorities.</p>
+            <span class="mt-auto pt-5 text-sm font-medium text-blue-700">Learn More</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/verification" class="flex min-h-60 flex-col rounded-[1.55rem] border border-slate-200/90 bg-white/95 px-5 py-5 shadow-sm">
+            <h3 class="mt-2 text-[1.05rem] font-semibold text-slate-900">Verification</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Official document verification for universities or employer background checks.</p>
+            <span class="mt-auto pt-5 text-sm font-medium text-blue-700">Verify Now</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/noc" class="flex min-h-60 flex-col rounded-[1.55rem] border border-slate-200/90 bg-white/95 px-5 py-5 shadow-sm">
+            <h3 class="mt-2 text-[1.05rem] font-semibold text-slate-900">NOC / Migration</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Apply for No Objection Certificate or migration between different boards.</p>
+            <span class="mt-auto pt-5 text-sm font-medium text-blue-700">Apply for NOC</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/duplicatedocument" class="flex min-h-60 flex-col rounded-[1.55rem] border border-slate-200/90 bg-white/95 px-5 py-5 shadow-sm">
+            <h3 class="mt-2 text-[1.05rem] font-semibold text-slate-900">Duplicate / Triplicate</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Re-issuance of lost or damaged certificates, duplicate or triplicate copies.</p>
+            <span class="mt-auto pt-5 text-sm font-medium text-blue-700">Order Copy</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Systems -->
+    <section id="online-systems" class="relative isolate scroll-mt-24 overflow-hidden bg-gradient-to-b from-sky-100/70 via-sky-50/40 to-white/90 py-10 md:py-12 lg:py-16">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold tracking-[0.08em] text-blue-700 uppercase">Student Services</p>
+          <h2 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Online Systems</h2>
+        </div>
+        <div id="systemsGrid" class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- BISE at a Glance -->
+    <section id="glance" class="relative isolate overflow-hidden bg-surface-brand py-20 md:py-24">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">BISE at a Glance</h2>
+        </div>
+        <div id="glanceGrid" class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- Latest News -->
+    <section class="relative isolate overflow-hidden bg-white/92 py-10 md:py-12 lg:py-16">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+        <h2 class="text-4xl font-semibold tracking-tight sm:text-5xl">Latest News</h2>
+        <div class="news-marquee-mask mt-8 h-[28rem] overflow-hidden rounded-3xl border border-sky-200/80 bg-sky-50/60 p-6">
+          <div id="newsTrack" class="news-marquee-track space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="socialSidebar" aria-label="Social and contact links" class="fixed top-1/2 right-0 z-50 flex -translate-y-1/2 flex-col items-end gap-2"></nav>
+
+  <script>
+    const heroSlides = [
+      {
+        eyebrow: "Board of Intermediate & Secondary Education, Lahore",
+        title: "Your Academic Journey Starts Here.",
+        description: "Admissions, registrations, migration, certificates, and student services — all in one place.",
+        image: "https://data.biselahore.com/dt/hero/slide1.jpg",
+        primary: { label: "Verification", href: "https://result.biselahore.com/" },
+        secondary: { label: "Learn More", href: "https://biselahore.com/about" }
+      },
+      {
+        eyebrow: "Student Services",
+        title: "Transparent Examinations. Timely Results.",
+        description: "The official examination board serving millions of students with secure, transparent, and technology-driven examination services.",
+        image: "https://data.biselahore.com/dt/hero/slide-examinations.jpg",
+        primary: { label: "Online Results", href: "https://result.biselahore.com/" },
+        secondary: { label: "Learn More", href: "https://data.biselahore.com/dt/about" }
+      },
+      {
+        eyebrow: "Introducing Student Online Systems",
+        title: "Everything You Need, Just a Click Away.",
+        description: "Access essential BISE Lahore services, from Registration & Roll Number Slips to Exam Management all in one convenient digital platform.",
+        image: "https://data.biselahore.com/dt/hero/b3_OnlineSystems.jpg",
+        primary: { label: "Explore Online Systems", href: "#online-systems" },
+        secondary: { label: "Learn More", href: "https://data.biselahore.com/dt/about" }
+      }
+    ];
+
+    const activeSystems = [
+      { title: "HSSC Registration (For SSC Second Annual Examination, 2026 Candidates)", href: "https://hsscregsupply.biselahore.com" },
+      { title: "OSM Mock Test Portal for Schools", href: "https://osm-mock.biselahore.com" },
+      { title: "Regular Admission for SSC First Annual Examination 2027", href: "https://admission.biselahore.com" }
+    ];
+
+    const glanceStats = [
+      { value: "1,250,000+", title: "Students Examined" },
+      { value: "4,775", title: "Affiliated Institutions" },
+      { value: "110,371", title: "Teachers in our Databank" },
+      { value: "72", title: "Years of Excellence" }
+    ];
+
+    const newsItems = [
+      { title: "Private Admission for SSC First Annual Examination 2027", href: "https://sscpvt.biselahore.com/" },
+      { title: "Regular Admission for SSC First Annual Examination 2027", href: "https://admission.biselahore.com" }
+    ];
+
+    const socialItems = [
+      ["WhatsApp", "Live Admission Support", "https://www.whatsapp.com/channel/0029VbDemgvLikgFFbnXLX1k", "#25D366", "💬"],
+      ["Facebook", "Follow Our Page", "https://www.facebook.com/biselahorepunjab/", "#1877F2", "f"],
+      ["YouTube", "Watch Videos", "https://www.youtube.com/@Lahore-Board-Official/", "#FF0000", "▶"]
+    ];
+
+    let currentSlide = 0;
+    const slidesContainer = document.getElementById("heroSlides");
+    const dotsContainer = document.getElementById("heroDots");
+
+    function renderHeroSlides() {
+      slidesContainer.innerHTML = heroSlides.map((s, idx) => `
+        <div class="hero-slide ${idx === currentSlide ? "is-active" : ""}">
+         <img src="${s.image}" alt="${s.title}" class="absolute inset-0 h-full w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15"></div>
+          <div class="hero-copy flex h-full items-center">
+            <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+              <div class="max-w-2xl">
+                <p class="text-sm font-semibold tracking-[0.16em] text-white/90 uppercase sm:text-base">${s.eyebrow}</p>
+                <h1 class="mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">${s.title}</h1>
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">${s.description}</p>
+                <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <a href="${s.primary.href}" class="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-blue-700 px-8 text-base font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-800">${s.primary.label} →</a>
+                  <a href="${s.secondary.href}" class="inline-flex h-14 items-center justify-center rounded-xl border border-white/40 bg-white/10 px-8 text-base font-medium text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20">${s.secondary.label}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dotsContainer.innerHTML = heroSlides.map((_, idx) => `
+        <button type="button" aria-label="Go to slide ${idx + 1}" class="h-2.5 rounded-full transition-all ${idx === currentSlide ? "w-9 bg-white" : "w-2.5 bg-white/45 hover:bg-white/75"}" onclick="goSlide(${idx})"></button>
+      `).join("");
+    }
+
+    function goSlide(idx) {
+      currentSlide = (idx + heroSlides.length) % heroSlides.length;
+      renderHeroSlides();
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => goSlide(currentSlide - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goSlide(currentSlide + 1));
+    renderHeroSlides();
+    dotsContainer.innerHTML = heroSlides.map((_, idx) => `
+      <button type="button" aria-label="Go to slide ${idx + 1}" class="h-2.5 rounded-full transition-all ${idx === 0 ? "w-9 bg-white" : "w-2.5 bg-white/45 hover:bg-white/75"}" onclick="goSlide(${idx})"></button>
+    `).join("");
+
+    document.getElementById("systemsGrid").innerHTML = activeSystems.map(item => `
+      <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-300 bg-white p-5 text-slate-900 shadow-sm">${item.title}</a>
+    `).join("");
+
+    document.getElementById("glanceGrid").innerHTML = glanceStats.map(stat => `
+      <div class="rounded-2xl border border-white/10 bg-white/10 p-5 text-white">
+        <p class="text-2xl font-bold">${stat.value}</p>
+        <p class="mt-2 text-sm">${stat.title}</p>
+      </div>
+    `).join("");
+
+    const newsMarkup = newsItems.map(n => `
+      <li><a href="${n.href}" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900">${n.title}</a></li>
+    `).join("");
+    document.getElementById("newsTrack").innerHTML = `<ul class="space-y-3">${newsMarkup}</ul><ul class="space-y-3" aria-hidden="true">${newsMarkup}</ul>`;
+
+    document.getElementById("socialSidebar").innerHTML = socialItems.map(([label, sub, href, color, icon]) => `
+      <a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}: ${sub}" class="sidebar-link block rounded-l-full">
+        <div class="sidebar-pill flex h-12 items-center overflow-hidden rounded-l-full shadow-md" style="background:${color}">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center text-sm font-bold text-white">${icon}</span>
+          <span class="sidebar-label flex min-w-0 flex-col pr-4 whitespace-nowrap text-white">
+            <span class="text-sm font-semibold leading-tight">${label}</span>
+            <span class="text-xs leading-tight text-white/85">${sub}</span>
+          </span>
+        </div>
+      </a>
+    `).join("");
+
+    const searchToggle = document.getElementById("searchToggle");
+    const searchBarWrap = document.getElementById("searchBarWrap");
+    searchToggle.addEventListener("click", () => searchBarWrap.classList.toggle("hidden"));
+
+    const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+    const mobileMenuClose = document.getElementById("mobileMenuClose");
+    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+    const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+
+    function setMobileMenu(open) {
+      mobileNavDrawer.classList.toggle("hidden", !open);
+      mobileMenuToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("overflow-hidden", open);
+    }
+
+    mobileMenuToggle?.addEventListener("click", () => setMobileMenu(true));
+    mobileMenuClose?.addEventListener("click", () => setMobileMenu(false));
+    mobileNavBackdrop?.addEventListener("click", () => setMobileMenu(false));
+    mobileNavDrawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMobileMenu(false)));
+  </script>
+</body>
+</html>
