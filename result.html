@@ -1,0 +1,922 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="Images/mono.jpg" />
+    <title>Board of Intermediate &amp; Secondary Education, Lahore</title>
+    <script src="student.js" type="text/javascript"></script>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0 20px;
+            background: #ffffff;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            overflow-x: hidden;
+            zoom: 0.88;
+        }
+
+        .sheet-wrapper {
+            position: relative;
+            max-width: 820px;
+            margin: 10px auto 12px;
+            padding: 10px 24px 12px;
+            background: #ffffff;
+            z-index: 1;
+        }
+
+        .sheet-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('Images/back-logo.jpg');
+            background-position: center 54%;
+            background-repeat: no-repeat;
+            background-size: 360px auto;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sheet-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        #lblError {
+            color: #c62828;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            display: block;
+            min-height: 10px;
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .board-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            margin: 2px 0 8px;
+            text-transform: uppercase;
+        }
+
+        .top-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-col {
+            flex: 1;
+            font-size: 13.5px;
+            line-height: 1.25;
+        }
+
+        .meta-col.right {
+            text-align: right;
+        }
+
+        .meta-underline {
+            font-weight: bold;
+            text-decoration: underline;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        .mono-wrap {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+
+        #ImgBoard {
+            height: 62px;
+            width: 72px;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        .exam-heading {
+            text-align: center;
+            margin: 3px 0 10px;
+            line-height: 1.32;
+        }
+
+        .exam-heading .sub-title {
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+
+        .exam-heading .session-title {
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .exam-heading .group-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .student-block {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .student-fields {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 12.5px;
+        }
+
+        .field-left {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .field-label {
+            font-weight: bold;
+            white-space: nowrap;
+            font-size: 12px;
+            min-width: 175px;
+        }
+
+        .field-value {
+            text-decoration: underline;
+            word-break: break-word;
+        }
+
+        .field-id {
+            text-decoration: underline;
+            white-space: nowrap;
+            font-size: 11.5px;
+            min-width: 48px;
+            text-align: right;
+        }
+
+        .photo-wrap {
+            flex: 0 0 auto;
+        }
+
+        #imgDisplay {
+            width: 96px;
+            height: 98px;
+            object-fit: cover;
+            border: 1px solid #999;
+            display: block;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 8px;
+        }
+
+        .result-grid {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            border-spacing: 0;
+            empty-cells: show;
+            border: 1px solid #000000;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        .result-grid th,
+        .result-grid td {
+            border: 1px solid #000000;
+            padding: 3px 6px;
+            vertical-align: middle;
+        }
+
+        .result-grid th {
+            background-color: #d9d9d9;
+            font-family: "Times New Roman", serif;
+            font-size: 10.5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .result-grid td.col-max {
+            background-color: #e6e6e6;
+            text-align: center;
+        }
+
+        .result-grid td.col-center {
+            text-align: center;
+        }
+
+        .result-grid td.col-bold {
+            font-weight: bold;
+        }
+
+        .note-box {
+            margin-top: 6px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 10.5px;
+            line-height: 1.28;
+        }
+
+        .note-box h4 {
+            margin: 0 0 2px;
+            font-size: 11px;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .note-box ol {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .note-box li {
+            margin-bottom: 1px;
+        }
+
+        .verify-line {
+            margin-top: 6px;
+            font-style: italic;
+            font-size: 11px;
+        }
+
+        .footer-area {
+            margin-top: 4px;
+        }
+
+        .footer-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .date-col {
+            font-size: 11.5px;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+
+        .qr-site-col {
+            text-align: center;
+            flex: 1;
+        }
+
+        #imgQR {
+            width: 82px;
+            height: 82px;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        .site-link {
+            font-size: 11.5px;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .site-link a {
+            color: #000;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+
+        .sign-col {
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .sign-col img {
+            height: 52px;
+            width: 88px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 1px;
+        }
+
+        .sign-label {
+            font-family: Arial, sans-serif;
+            font-size: 10.5px;
+            font-weight: bold;
+        }
+
+        .printOption {
+            text-align: center;
+            margin: 8px auto 14px;
+            max-width: 820px;
+            padding: 0 16px;
+        }
+
+        .printOption hr {
+            border: 0;
+            border-top: 2px solid #2e7d32;
+            margin: 0 0 10px;
+        }
+
+        .btnStyle {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 24px;
+            padding: 8px 28px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        @media (max-width: 768px) {
+            html, body {
+                padding: 0 10px;
+            }
+
+            .sheet-wrapper {
+                margin: 8px auto 10px;
+                padding: 8px 10px 10px;
+            }
+
+            .sheet-wrapper::before {
+                background-size: 240px auto;
+                background-position: center 56%;
+            }
+
+            .board-title {
+                font-size: 13.5px;
+                margin: 2px 0 6px;
+            }
+
+            .top-meta-row {
+                gap: 4px;
+            }
+
+            .meta-col {
+                font-size: 10px;
+            }
+
+            #ImgBoard {
+                height: 48px;
+                width: 54px;
+            }
+
+            .exam-heading {
+                margin: 3px 0 7px;
+            }
+
+            .exam-heading .sub-title {
+                font-size: 9.5px;
+            }
+
+            .exam-heading .session-title,
+            .exam-heading .group-title {
+                font-size: 10.5px;
+            }
+
+            .student-block {
+                gap: 8px;
+                margin-bottom: 6px;
+            }
+
+            .field-row {
+                flex-wrap: wrap;
+                gap: 2px 6px;
+                margin-bottom: 3px;
+                font-size: 10px;
+            }
+
+            .field-label {
+                font-size: 10px;
+                min-width: 120px;
+            }
+
+            .field-id {
+                font-size: 9.5px;
+                min-width: 0;
+            }
+
+            #imgDisplay {
+                width: 68px;
+                height: 70px;
+            }
+
+            .result-grid {
+                font-size: 8.8px;
+            }
+
+            .result-grid th {
+                font-size: 8.2px;
+                padding: 3px 2px;
+            }
+
+            .result-grid td {
+                padding: 3px 3px;
+            }
+
+            .note-box {
+                font-size: 9px;
+                line-height: 1.24;
+            }
+
+            .footer-row {
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+            }
+
+            #imgQR {
+                width: 68px;
+                height: 68px;
+            }
+
+            .date-col {
+                font-size: 9.5px;
+            }
+
+            .site-link {
+                font-size: 9.8px;
+            }
+
+            .sign-col img {
+                height: 40px;
+                width: 68px;
+            }
+
+            .sign-label {
+                font-size: 9px;
+            }
+        }
+
+        @media print {
+            .printOption,
+            #recheck {
+                display: none !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 7mm;
+            }
+
+            html, body {
+                padding: 0;
+                zoom: 0.96;
+                font-family: "Times New Roman", serif !important;
+                font-size: 9.5pt !important;
+                overflow: visible;
+            }
+
+            .sheet-wrapper {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .sheet-wrapper::before {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                opacity: 0.14;
+            }
+
+            .result-grid,
+            .result-grid th,
+            .result-grid td {
+                border: 1px solid #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form method="post" action="./RollSlip.aspx" id="form1">
+        <div id="pnlRollSlip" class="sheet-wrapper">
+            <input name="hdrollno1" type="hidden" id="hdrollno1" />
+            <div class="sheet-content">
+                <label id="lblError"></label>
+
+                <div class="board-title">
+                    BOARD OF INTERMEDIATE &amp; SECONDARY EDUCATION, LAHORE
+                </div>
+
+                <div class="top-meta-row">
+                    <div class="meta-col">
+                        <label id="lblRollNo0" style="font-weight: bold;">Roll No:</label>
+                        <label id="lblRollNoval" class="meta-underline"></label>
+                    </div>
+                    <div class="mono-wrap">
+                        <img id="ImgBoard" src="Images/mono.jpg" alt="BISE Lahore Logo" />
+                    </div>
+                    <div class="meta-col right">
+                        <label style="font-weight: bold;">Registration No:</label>
+                        <label id="lblRegNum" class="meta-underline"></label>
+                    </div>
+                </div>
+
+                <div class="exam-heading">
+                    <div class="sub-title">PROVISIONAL RESULT INTIMATION</div>
+                    <div class="session-title">
+                        <label id="lblSession"></label>
+                    </div>
+                    <div class="group-title">
+                        <label id="Label2">GROUP:</label>
+                        <label id="lblGroup"></label>
+                    </div>
+                </div>
+
+                <div class="student-block">
+                    <div class="student-fields">
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">NAME:</span>
+                                <label id="Name" class="field-value"></label>
+                            </div>
+                            <label id="lblBFARM" class="field-id"></label>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">FATHER'S NAME:</span>
+                                <label id="lblFatherName" class="field-value"></label>
+                            </div>
+                            <label id="lblFatherNIC" class="field-id"></label>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">DATE OF BIRTH:</span>
+                                <label id="lblDOB" class="field-value"></label>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-left">
+                                <span class="field-label">INSTITUTION / DISTRICT:</span>
+                                <div id="lblExamCenter" class="field-value"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="photo-wrap">
+                        <input type="hidden" name="hdPath" id="hdPath" value="" />
+                        <img id="imgDisplay" src="" alt="Pic" />
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table cellspacing="0" rules="all" id="GridStudentData" class="result-grid"></table>
+                </div>
+
+                <div class="table-responsive">
+                    <table cellspacing="0" rules="all" id="GridSummaryData" class="result-grid"></table>
+                </div>
+
+                <div class="note-box">
+                    <h4>NOTE:</h4>
+                    <ol type="i">
+                        <li>
+                            This provisional result intimation is issued as a notice only, errors and omissions excepted.
+                            <u>If any discrepancy is found in the Result Intimation, contact the Board within 30 days after declaration of the result.</u>
+                        </li>
+                        <li>
+                            If the result intimation is lost, interim result intimation can be obtained by the candidate on payment of prescribed fee.
+                        </li>
+                        <li>
+                            Candidate intending to apply for re-checking of his/her paper(s) may apply online within 15 days after declaration of the result.
+                        </li>
+                        <li>
+                            The student who fails or obtains less than 33% marks in one or more subjects or remains absent in Part-I Examination, may be re-admitted in Part-I with the changed/same combination of subjects/group in the same or in any other institution. However, the passed candidate will get re-admission after cancellation of his result from the Board with an undertaking on stamp paper that he never appeared in Part-II Examination. He will not be entitled for the position at any stage. Position will be right of those candidates who admitted first time in the institution.
+                        </li>
+                    </ol>
+                    <div class="verify-line">
+                        This result card is computer-generated; therefore, the result card may be verified by scanning the QR code provided.
+                    </div>
+                </div>
+
+                <div class="footer-area">
+                    <div class="footer-row">
+                        <div class="date-col">
+                            <label id="Label1"><strong>Result Decleared On:</strong></label>
+                            <label id="lblResultdate"></label>
+                        </div>
+
+                        <div class="qr-site-col">
+                            <img id="imgQR" src="qr/qr.png" alt="QR Code" />
+                            <div class="site-link">
+                                <a href="https://biselahore.results.net.pk/v.html">https://biselahore.results.net.pk</a>
+                            </div>
+                        </div>
+
+                        <div class="sign-col">
+                            <img src="Images/signtouseef.jpeg" alt="Controller Signature" />
+                            <div class="sign-label">Controller of Examinations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="printOption">
+            <hr />
+            <input type="button" value="PRINT" onclick="window.print(); return false;" id="btnPrint" class="btnStyle" />
+        </div>
+    </form>
+
+    <script type="text/javascript">
+    (function () {
+        var FALLBACK_RECORD = {
+            rollNo: "688362",
+            regNo: "10354-21112-2015",
+            course: "HSSC",
+            examType: "2",
+            year: "2017",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2017",
+            group: "PRE-MEDICAL",
+            name: "USAMA ASHFAQ AHMAD BHATTI",
+            cnic: "NA",
+            fatherName: "ASHFAQ AHMAD BHATTI",
+            fatherCnic: "NA",
+            dob: "26/06/1999",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-12-2017",
+            photo: "Images/mono.jpg",
+            totalMarks: "1100",
+            obtainedMarks: "986",
+            percentage: "89.64%",
+            grade: "A",
+            status: "PASS",
+            subjects: [
+                { name: "URDU", maxMarks: "200", obtained: "185", grade: "A", percentile: "", status: "PASS" },
+                { name: "ENGLISH", maxMarks: "200", obtained: "178", grade: "A", percentile: "", status: "PASS" },
+                { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "41", grade: "A", percentile: "", status: "PASS" },
+                { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "43", grade: "A", percentile: "", status: "PASS" },
+                { name: "BIOLOGY", maxMarks: "200", obtained: "186", grade: "A", percentile: "", status: "PASS" },
+                { name: "PHYSICS", maxMarks: "200", obtained: "170", grade: "B+", percentile: "", status: "PASS" },
+                { name: "CHEMISTRY", maxMarks: "200", obtained: "183", grade: "B", percentile: "", status: "PASS" }
+            ]
+        };
+
+        function getQueryParam(name) {
+            var params = new URLSearchParams(window.location.search);
+            return params.get(name) || "";
+        }
+
+        function getExamTypeText(val) {
+            if (String(val) === "0") return "SUPPLEMENTARY";
+            if (String(val) === "1") return "PART I";
+            if (String(val) === "2") return "PART II";
+            return String(val || "");
+        }
+
+        function findStudentRecord() {
+            var rollNo = getQueryParam("rollNo");
+            var course = getQueryParam("course");
+            var examType = getQueryParam("examType");
+            var year = getQueryParam("year");
+            var records = (typeof STUDENT_RECORDS !== "undefined" && Array.isArray(STUDENT_RECORDS))
+                ? STUDENT_RECORDS
+                : [];
+
+            for (var i = 0; i < records.length; i++) {
+                var r = records[i];
+                if (String(r.rollNo) === String(rollNo) &&
+                    (!course || String(r.course).toUpperCase() === String(course).toUpperCase()) &&
+                    (!examType || String(r.examType) === String(examType)) &&
+                    (!year || String(r.year) === String(year))) {
+                    return r;
+                }
+            }
+
+            return FALLBACK_RECORD;
+        }
+
+        function appendCell(row, text, className) {
+            var td = document.createElement("td");
+            if (className) td.className = className;
+            td.textContent = (text !== undefined && text !== null && String(text) !== "") ? text : "\u00A0";
+            row.appendChild(td);
+            return td;
+        }
+
+        function appendColGroup(table, widths) {
+            var colgroup = document.createElement("colgroup");
+            for (var i = 0; i < widths.length; i++) {
+                var col = document.createElement("col");
+                col.style.width = widths[i];
+                colgroup.appendChild(col);
+            }
+            table.appendChild(colgroup);
+        }
+
+        function renderSubjectsTable(student) {
+            var grid = document.getElementById("GridStudentData");
+            if (!grid) return;
+
+            while (grid.firstChild) {
+                grid.removeChild(grid.firstChild);
+            }
+
+            appendColGroup(grid, ["34%", "11%", "12%", "13%", "15%", "15%"]);
+
+            var tbody = document.createElement("tbody");
+            var headerRow = document.createElement("tr");
+            var headers = [
+                "NAME OF SUBJECT",
+                "MAX. MARKS",
+                "MARKS OBTAINED",
+                "RELATIVE GRADE",
+                "PERCENTILE SCORE",
+                "RESULT STATUS"
+            ];
+
+            for (var h = 0; h < headers.length; h++) {
+                var th = document.createElement("th");
+                th.scope = "col";
+                th.textContent = headers[h];
+                headerRow.appendChild(th);
+            }
+            tbody.appendChild(headerRow);
+
+            var subjects = Array.isArray(student.subjects) ? student.subjects : [];
+            for (var i = 0; i < subjects.length; i++) {
+                var s = subjects[i];
+                var row = document.createElement("tr");
+                appendCell(row, s.name || "");
+                appendCell(row, s.maxMarks || "", "col-max");
+                appendCell(row, s.obtained || "", "col-center");
+                appendCell(row, s.grade || "", "col-center");
+                appendCell(row, s.percentile || "", "col-center");
+                appendCell(row, s.status || "", "col-center");
+                tbody.appendChild(row);
+            }
+
+            var totalRow = document.createElement("tr");
+            appendCell(totalRow, "");
+            appendCell(totalRow, "");
+            appendCell(totalRow, "TOTAL", "col-center col-bold");
+            appendCell(totalRow, "");
+            appendCell(totalRow, "");
+            appendCell(totalRow, student.status || "", "col-center col-bold");
+            tbody.appendChild(totalRow);
+
+            grid.appendChild(tbody);
+        }
+
+        function renderSummaryTable(student) {
+            var grid = document.getElementById("GridSummaryData");
+            if (!grid) return;
+
+            while (grid.firstChild) {
+                grid.removeChild(grid.firstChild);
+            }
+
+            appendColGroup(grid, ["56%", "14%", "14%", "16%"]);
+
+            var tbody = document.createElement("tbody");
+            var headerRow = document.createElement("tr");
+            var headers = ["SUBJECT", "MAX", "OBT", "GRADE"];
+
+            for (var h = 0; h < headers.length; h++) {
+                var th = document.createElement("th");
+                th.scope = "col";
+                th.textContent = headers[h];
+                headerRow.appendChild(th);
+            }
+            tbody.appendChild(headerRow);
+
+            var subjects = Array.isArray(student.subjects) ? student.subjects : [];
+            for (var i = 0; i < subjects.length; i++) {
+                var s = subjects[i];
+                var row = document.createElement("tr");
+                appendCell(row, s.name || "");
+                appendCell(row, s.maxMarks || "", "col-center");
+                appendCell(row, s.obtained || "", "col-center");
+                appendCell(row, s.grade || "", "col-center");
+                tbody.appendChild(row);
+            }
+
+            var pct = student.percentage || "";
+            if (!pct && student.totalMarks && student.obtainedMarks) {
+                var t = parseFloat(student.totalMarks);
+                var o = parseFloat(student.obtainedMarks);
+                if (!isNaN(t) && t > 0 && !isNaN(o)) {
+                    pct = ((o / t) * 100).toFixed(2) + "%";
+                }
+            }
+
+            var summaryRow = document.createElement("tr");
+            appendCell(summaryRow, "TOTAL / PERCENTAGE:", "col-center col-bold");
+            appendCell(summaryRow, student.totalMarks || "", "col-center col-bold");
+            appendCell(summaryRow, student.obtainedMarks || "", "col-center col-bold");
+            appendCell(summaryRow, pct, "col-center col-bold");
+            tbody.appendChild(summaryRow);
+
+            grid.appendChild(tbody);
+        }
+
+        function setSessionLabel(lblSession, student) {
+            if (!lblSession) return;
+            var courseTitle = String(student.course || "").toUpperCase() === "SSC" ? "MATRIC" : "INTERMEDIATE";
+            var sessionText = student.sessionLabel || (courseTitle + " (" + getExamTypeText(student.examType) + ") EXAMINATION, " + (student.year || ""));
+
+            while (lblSession.firstChild) {
+                lblSession.removeChild(lblSession.firstChild);
+            }
+
+            var match = sessionText.match(/^(.*?)(\d{4})$/);
+            if (match) {
+                lblSession.appendChild(document.createTextNode(match[1]));
+                var u = document.createElement("u");
+                u.textContent = match[2];
+                lblSession.appendChild(u);
+            } else {
+                lblSession.textContent = sessionText;
+            }
+        }
+
+        function setExamCenterLines(student) {
+            var examEl = document.getElementById("lblExamCenter");
+            if (!examEl) return;
+
+            examEl.textContent = student.institution || "";
+        }
+
+        function populateResult() {
+            var student = findStudentRecord();
+            var lblError = document.getElementById("lblError");
+
+            if (lblError) lblError.textContent = "";
+
+            var setText = function (id, val) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.textContent = (val !== undefined && val !== null) ? val : "";
+                }
+            };
+
+            var hdRoll = document.getElementById("hdrollno1");
+            if (hdRoll) hdRoll.value = student.rollNo || "";
+
+            setText("lblRollNoval", student.rollNo || "");
+            setText("lblRegNum", student.regNo || "N/A");
+
+            setSessionLabel(document.getElementById("lblSession"), student);
+
+            setText("lblGroup", student.group || "GENERAL");
+            setText("Name", student.name || "");
+            setText("lblBFARM", student.cnic || "");
+            setText("lblFatherName", student.fatherName || "");
+            setText("lblFatherNIC", student.fatherCnic || "");
+            setText("lblDOB", student.dob || "");
+            setExamCenterLines(student);
+            setText("lblResultdate", student.resultDate || "");
+
+            var imgQR = document.getElementById("imgQR");
+            if (imgQR) {
+                imgQR.onerror = null;
+                imgQR.src = "qr/qr.png";
+            }
+
+            var hdPath = document.getElementById("hdPath");
+            var imgDisplay = document.getElementById("imgDisplay");
+            if (hdPath) hdPath.value = student.photo || "";
+            if (imgDisplay) imgDisplay.src = student.photo || "";
+
+            renderSubjectsTable(student);
+            renderSummaryTable(student);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", populateResult);
+        } else {
+            populateResult();
+        }
+    })();
+    </script>
+</body>
+</html>

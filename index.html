@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BISE Lahore | Board of Intermediate &amp; Secondary Education, Lahore</title>
+  <meta name="description" content="Official website of the Board of Intermediate &amp; Secondary Education, Lahore — examinations, results, registrations, and student services.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://data.biselahore.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --font-poppins: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --brand-dark: #064e3b;
+      --brand-primary: #0f766e;
+      --brand-accent: #10b981;
+      --surface-bg: #f1f5f9;
+      --text-main: #0f172a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-poppins);
+      overflow-x: hidden;
+      font-size: 14.4px;
+    }
+
+    @media (max-width: 639px) {
+      html {
+        font-size: 16.2px;
+      }
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--surface-bg);
+      color: var(--text-main);
+      font-family: var(--font-poppins);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-poppins);
+      font-weight: 700;
+    }
+
+    /* Full-bleed edge-to-edge hero images with minor blur */
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(1.5px);
+      will-change: opacity, transform;
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 5000ms ease-out;
+    }
+
+    .hero-slide-img.is-active {
+      opacity: 1;
+      z-index: 5;
+      transform: scale(1.09);
+    }
+
+    .news-marquee-mask {
+      -webkit-mask-image: linear-gradient(transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    @keyframes newsScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .news-marquee-track {
+      animation: newsScroll 24s linear infinite;
+    }
+
+    .news-marquee-mask:hover .news-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .sidebar-pill {
+      width: 48px;
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .sidebar-link:hover .sidebar-pill,
+      .sidebar-link:focus-visible .sidebar-pill { width: 215px; }
+    }
+
+    .sidebar-label {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .sidebar-link:hover .sidebar-label,
+    .sidebar-link:focus-visible .sidebar-label { opacity: 1; }
+
+    /* Smooth drawer & nav transitions */
+    #mobileNavDrawer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    #mobileNavDrawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #mobileNavDrawer nav {
+      transform: translateX(100%);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mobileNavDrawer.is-open nav {
+      transform: translateX(0);
+    }
+
+    #searchBarWrap {
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+  </style>
+</head>
+<body>
+  <!-- Header (Announcement strip removed) -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-lg transition-all duration-300">
+    <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 lg:px-10">
+      <a class="flex min-w-0 shrink-0 items-center gap-3" href="#home">
+        <img alt="BISE Lahore crest" width="44" height="54" decoding="async" class="h-12 w-auto brightness-[0.55] contrast-125 sm:h-12" src="https://data.biselahore.com/dt/brand/BISE_Logo_G.png">
+        <div class="min-w-0 leading-tight">
+          <div class="truncate text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">BISE Lahore</div>
+          <div class="hidden truncate text-xs font-medium text-teal-800 sm:block sm:text-sm">Board of Intermediate &amp; Secondary Education</div>
+        </div>
+      </a>
+
+      <!-- Primary Tabs -->
+      <nav class="hidden items-center gap-1 rounded-full bg-slate-100/90 p-1 lg:flex">
+        <a href="#quick-services" class="rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:bg-teal-700 hover:text-white">E-Services</a>
+        <a href="#online-systems" class="rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:bg-teal-700 hover:text-white">Online Systems</a>
+        <a href="#glance" class="rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:bg-teal-700 hover:text-white">Quick Access</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" id="searchToggle" aria-label="Open search" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition duration-200 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path></svg>
+        </button>
+        <button type="button" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition duration-200 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 active:scale-95 lg:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Dropdown -->
+    <div id="searchBarWrap" class="hidden border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-8">
+      <div class="mx-auto max-w-7xl">
+        <input id="siteSearchInput" type="search" placeholder="Search services, portals, or sections..." class="h-11 w-full rounded-lg border border-slate-300 px-3.5 text-sm outline-none transition focus:border-teal-600">
+        <div id="searchResults" class="mt-2 hidden max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg"></div>
+      </div>
+    </div>
+
+    <!-- Secondary Tabs -->
+    <nav aria-label="Secondary" class="hidden border-t border-slate-200 bg-teal-950 text-teal-50 lg:block">
+      <div class="mx-auto flex h-11 max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-10">
+        <a href="#home" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Home</a>
+        <a href="#about" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">About Us</a>
+        <a href="#administration" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Administration</a>
+        <a href="#online-results" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Online Results</a>
+        <a href="#print-challan" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Print Challan</a>
+        <a href="#downloads" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Downloads</a>
+        <a href="#notifications" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Notifications</a>
+        <a href="#contact" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">Contact Us</a>
+        <a href="#faqs" class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-white/15 xl:text-sm">FAQs</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div id="mobileNavBackdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+    <nav class="fixed top-0 right-0 flex h-full w-80 max-w-[88vw] flex-col overflow-y-auto bg-white p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <span class="text-base font-semibold text-slate-900">BISE Lahore Menu</span>
+        <button type="button" id="mobileMenuClose" aria-label="Close navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-lg text-slate-700 transition hover:bg-slate-100">✕</button>
+      </div>
+      <div class="mt-4 flex flex-col gap-1 text-base font-medium text-slate-800">
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#home">Home</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#about">About Us</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#administration">Administration</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#online-results">Online Results</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#print-challan">Print Challan</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#quick-services">E-Services</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#online-systems">Online Systems</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#glance">Quick Access</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#downloads">Downloads</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#notifications">Notifications</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#contact">Contact Us</a>
+        <a class="rounded-lg px-3.5 py-3 transition-colors hover:bg-teal-50 hover:text-teal-800" href="#faqs">FAQs</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero: Edge-to-edge full-bleed images (0 left/right margin, no card box), minor blur, auto slide -->
+    <section id="home" class="relative h-[calc(100svh-4.5rem)] min-h-[440px] max-h-[720px] w-full overflow-hidden bg-emerald-950 text-white sm:h-[calc(100svh-5rem)]">
+      <div id="heroImages" class="absolute inset-0"></div>
+
+      <!-- Subtle dark gradient scrim for crisp text contrast over lightly blurred images -->
+      <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-emerald-950/75 via-emerald-950/60 to-emerald-950/75"></div>
+      <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-emerald-950/80 via-transparent to-emerald-950/30"></div>
+
+      <div class="relative z-20 mx-auto flex h-full max-w-7xl items-center justify-center px-4 py-10 text-center sm:px-8 lg:px-10">
+        <div class="flex max-w-2xl flex-col items-center">
+          <span id="heroEyebrow" class="inline-block rounded-full border border-emerald-300/35 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-emerald-100 uppercase backdrop-blur-sm">Board of Intermediate &amp; Secondary Education, Lahore</span>
+          <h1 id="heroTitle" class="mt-4 text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">Your Academic Journey Starts Here.</h1>
+          <p id="heroDesc" class="mt-4 max-w-xl text-base leading-relaxed text-emerald-50/95 sm:text-lg">Admissions, registrations, migration, certificates, and student services — all in one place.</p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a id="heroPrimary" href="https://biselahore.results.net.pk/v.html" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center justify-center rounded-xl bg-amber-400 px-4 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-amber-300 sm:text-xs">Verification →</a>
+            <a id="heroSecondary" href="#about" class="inline-flex h-10 items-center justify-center rounded-xl border border-white/35 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20 sm:text-xs">Learn More</a>
+          </div>
+          <div id="heroDots" class="mt-6 flex items-center justify-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Quick Access / BISE at a Glance Strip -->
+    <section id="glance" class="relative z-10 mx-auto -mt-10 max-w-7xl scroll-mt-24 px-4 sm:px-8 lg:px-10">
+      <div id="glanceGrid" class="grid grid-cols-1 gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xl sm:grid-cols-2 sm:gap-4 sm:p-6 lg:grid-cols-4"></div>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <a href="https://biselahore.results.net.pk/v.html" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-teal-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-teal-900">Online Results</a>
+        <a href="http://challan.biselahore.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-teal-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-teal-900">Print Challan</a>
+        <a href="https://sscpvt.biselahore.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-teal-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-teal-900">Private Admission</a>
+        <a href="https://admission.biselahore.com" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-teal-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-teal-900">Regular Admission</a>
+      </div>
+    </section>
+
+    <!-- Online Results & Print Challan -->
+    <section id="online-results" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-8 lg:px-10">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="flex flex-col justify-between rounded-3xl border border-teal-200 bg-teal-50/70 p-6 sm:p-8">
+          <div>
+            <span class="inline-flex rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white">Online Results</span>
+            <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">Results &amp; Verification</h2>
+            <p class="mt-2 text-sm text-slate-600 sm:text-base">Check SSC and HSSC online results or verify academic credentials directly on the portal.</p>
+          </div>
+          <a href="https://biselahore.results.net.pk/v.html" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-teal-700 px-6 text-sm font-semibold text-white transition hover:bg-teal-800 sm:h-11 sm:w-fit">Open Results Portal →</a>
+        </div>
+
+        <div id="print-challan" class="flex scroll-mt-24 flex-col justify-between rounded-3xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8">
+          <div>
+            <span class="inline-flex rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-amber-300">Print Challan</span>
+            <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">Fee Challan Desk</h2>
+            <p class="mt-2 text-sm text-slate-600 sm:text-base">Generate and print bank fee challans for admissions, registrations, and certificates.</p>
+          </div>
+          <a href="http://challan.biselahore.com/" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white transition hover:bg-slate-800 sm:h-11 sm:w-fit">Open Challan Portal →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-Services (2x2 Wide Card Layout) -->
+    <section id="quick-services" class="scroll-mt-24 bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Explore</p>
+            <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">E-Services</h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600">Fast access to student services, record corrections, and online requests.</p>
+        </div>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/attestation" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-teal-400 hover:bg-teal-50/40">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-800">Attestation</h3>
+              <p class="mt-2 text-sm text-slate-600">Get your result card or certificate officially attested by BISE Lahore authorities.</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-teal-700">Learn More →</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/verification" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-teal-400 hover:bg-teal-50/40">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-800">Verification</h3>
+              <p class="mt-2 text-sm text-slate-600">Official document verification for universities or employer background checks.</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-teal-700">Verify Now →</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/noc" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-teal-400 hover:bg-teal-50/40">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-800">NOC / Migration</h3>
+              <p class="mt-2 text-sm text-slate-600">Apply for No Objection Certificate or migration between different boards.</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-teal-700">Apply for NOC →</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer" href="https://eportal.biselahore.com/eservices/duplicatedocument" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-teal-400 hover:bg-teal-50/40">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-800">Duplicate / Triplicate</h3>
+              <p class="mt-2 text-sm text-slate-600">Re-issuance of lost or damaged certificates, duplicate or triplicate copies.</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-teal-700">Order Copy →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online Systems & Notifications (Reversed Split) -->
+    <section id="online-systems" class="scroll-mt-24 bg-slate-100 py-12 sm:py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:px-10">
+        <div id="notifications" class="order-2 scroll-mt-24 lg:order-1 lg:col-span-5">
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Updates</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">Latest News</h2>
+          <div class="news-marquee-mask mt-5 h-72 overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div id="newsTrack" class="news-marquee-track space-y-3"></div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 lg:col-span-7">
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Student Services</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">Online Systems</h2>
+          <div id="systemsGrid" class="mt-5 grid gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us & Administration -->
+    <section id="about" class="scroll-mt-24 bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
+        <div class="rounded-3xl border border-emerald-100 bg-emerald-50/60 p-6 sm:p-10">
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">About Us</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">72 Years of Academic Excellence</h2>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
+            The Board of Intermediate &amp; Secondary Education, Lahore is the official examination board serving millions of students with secure, transparent, and technology-driven examination services.
+          </p>
+        </div>
+
+        <div id="administration" class="mt-10 scroll-mt-24">
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Governance</p>
+          <h2 class="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Administration</h2>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-base font-bold text-slate-900">Chairperson</h3>
+              <p class="mt-1.5 text-sm text-slate-600">Overall supervision and governance of BISE Lahore operations.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-base font-bold text-slate-900">Controller of Examinations</h3>
+              <p class="mt-1.5 text-sm text-slate-600">Conduct of examinations and timely declaration of results.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-base font-bold text-slate-900">Secretary</h3>
+              <p class="mt-1.5 text-sm text-slate-600">Administration, affiliation, registrations, and board meetings.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-base font-bold text-slate-900">Director IT</h3>
+              <p class="mt-1.5 text-sm text-slate-600">Online portals, e-services, and digital verification systems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & FAQs Side-by-Side -->
+    <section id="downloads" class="scroll-mt-24 bg-slate-100 py-12 sm:py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-2 lg:px-10">
+        <div>
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Forms &amp; Portals</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">Downloads</h2>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <a href="http://challan.biselahore.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>Fee Challan Form</span><span class="text-teal-700">→</span></a>
+            <a href="https://eportal.biselahore.com/eservices/attestation" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>Attestation Form</span><span class="text-teal-700">→</span></a>
+            <a href="https://eportal.biselahore.com/eservices/verification" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>Verification Form</span><span class="text-teal-700">→</span></a>
+            <a href="https://eportal.biselahore.com/eservices/noc" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>NOC / Migration</span><span class="text-teal-700">→</span></a>
+            <a href="https://eportal.biselahore.com/eservices/duplicatedocument" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>Duplicate Copy</span><span class="text-teal-700">→</span></a>
+            <a href="https://hsscregsupply.biselahore.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400"><span>HSSC Registration</span><span class="text-teal-700">→</span></a>
+          </div>
+        </div>
+
+        <div id="faqs" class="scroll-mt-24">
+          <p class="text-xs font-semibold tracking-wider text-teal-700 uppercase">Help Center</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">FAQs</h2>
+          <div class="mt-5 space-y-3">
+            <details class="group rounded-2xl border border-slate-200 bg-white p-4">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+                <span>How can I verify my result card online?</span>
+                <span class="faq-icon text-lg font-normal text-teal-700 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slate-600">Use the <a href="https://biselahore.results.net.pk/v.html" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 underline">Online Results &amp; Verification portal</a> or <a href="https://eportal.biselahore.com/eservices/verification" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 underline">E-Services Verification</a>.</p>
+            </details>
+            <details class="group rounded-2xl border border-slate-200 bg-white p-4">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+                <span>How do I print a fee challan?</span>
+                <span class="faq-icon text-lg font-normal text-teal-700 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slate-600">Open the <a href="http://challan.biselahore.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 underline">Challan Portal</a> and download your bank fee slip.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us / Footer -->
+    <footer id="contact" class="scroll-mt-24 bg-[#064e3b] py-10 text-emerald-50">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-8 lg:px-10">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Contact Us</h2>
+          <p class="mt-1 text-sm text-emerald-100/85">Official social and admission support channels of BISE Lahore.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://www.whatsapp.com/channel/0029VbDemgvLikgFFbnXLX1k" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-xl bg-[#25D366] px-5 text-sm font-semibold text-white">WhatsApp</a>
+          <a href="https://www.facebook.com/biselahorepunjab/" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-xl bg-[#1877F2] px-5 text-sm font-semibold text-white">Facebook</a>
+          <a href="https://www.youtube.com/@Lahore-Board-Official/" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-xl bg-[#FF0000] px-5 text-sm font-semibold text-white">YouTube</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <nav id="socialSidebar" aria-label="Social and contact links" class="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-end gap-2"></nav>
+
+  <script>
+    const heroSlides = [
+      {
+        eyebrow: "Board of Intermediate & Secondary Education, Lahore",
+        title: "Your Academic Journey Starts Here.",
+        description: "Admissions, registrations, migration, certificates, and student services — all in one place.",
+        image: "https://data.biselahore.com/dt/hero/slide1.jpg",
+        primary: { label: "Verification →", href: "https://biselahore.results.net.pk/v.html", external: true },
+        secondary: { label: "Learn More", href: "#about", external: false }
+      },
+      {
+        eyebrow: "Student Services",
+        title: "Transparent Examinations. Timely Results.",
+        description: "The official examination board serving millions of students with secure, transparent, and technology-driven examination services.",
+        image: "https://data.biselahore.com/dt/hero/slide-examinations.jpg",
+        primary: { label: "Verification →", href: "https://biselahore.results.net.pk/v.html", external: true },
+        secondary: { label: "Learn More", href: "#about", external: false }
+      },
+      {
+        eyebrow: "Introducing Student Online Systems",
+        title: "Everything You Need, Just a Click Away.",
+        description: "Access essential BISE Lahore services, from Registration & Roll Number Slips to Exam Management all in one convenient digital platform.",
+        image: "https://data.biselahore.com/dt/hero/b3_OnlineSystems.jpg",
+        primary: { label: "Verification →", href: "https://biselahore.results.net.pk/v.html", external: true },
+        secondary: { label: "Explore Online Systems", href: "#online-systems", external: false }
+      }
+    ];
+
+    const activeSystems = [
+      { title: "HSSC Registration (For SSC Second Annual Examination, 2026 Candidates)", href: "https://hsscregsupply.biselahore.com" },
+      { title: "OSM Mock Test Portal for Schools", href: "https://osm-mock.biselahore.com" },
+      { title: "Regular Admission for SSC First Annual Examination 2027", href: "https://admission.biselahore.com" }
+    ];
+
+    const glanceStats = [
+      { value: "1,250,000+", title: "Students Examined" },
+      { value: "4,775", title: "Affiliated Institutions" },
+      { value: "110,371", title: "Teachers in our Databank" },
+      { value: "72", title: "Years of Excellence" }
+    ];
+
+    const newsItems = [
+      { title: "Private Admission for SSC First Annual Examination 2027", href: "https://sscpvt.biselahore.com/" },
+      { title: "Regular Admission for SSC First Annual Examination 2027", href: "https://admission.biselahore.com" }
+    ];
+
+    const socialItems = [
+      ["WhatsApp", "Live Admission Support", "https://www.whatsapp.com/channel/0029VbDemgvLikgFFbnXLX1k", "#25D366", "💬"],
+      ["Facebook", "Follow Our Page", "https://www.facebook.com/biselahorepunjab/", "#1877F2", "f"],
+      ["YouTube", "Watch Videos", "https://www.youtube.com/@Lahore-Board-Official/", "#FF0000", "▶"]
+    ];
+
+    const searchableItems = [
+      { label: "Home", href: "#home" },
+      { label: "About Us", href: "#about" },
+      { label: "Administration", href: "#administration" },
+      { label: "Online Results", href: "#online-results" },
+      { label: "Print Challan", href: "#print-challan" },
+      { label: "E-Services", href: "#quick-services" },
+      { label: "Online Systems", href: "#online-systems" },
+      { label: "Quick Access", href: "#glance" },
+      { label: "Downloads", href: "#downloads" },
+      { label: "Notifications", href: "#notifications" },
+      { label: "FAQs", href: "#faqs" },
+      { label: "Contact Us", href: "#contact" }
+    ];
+
+    let currentSlide = 0;
+    const heroImages = document.getElementById("heroImages");
+    const heroDots = document.getElementById("heroDots");
+
+    heroImages.innerHTML = heroSlides.map((s, idx) =>
+      `<img src="${s.image}" alt="${s.title}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" class="hero-slide-img ${idx === 0 ? "is-active" : ""}">`
+    ).join("");
+
+    function renderHero() {
+      const s = heroSlides[currentSlide];
+      document.getElementById("heroEyebrow").textContent = s.eyebrow;
+      document.getElementById("heroTitle").textContent = s.title;
+      document.getElementById("heroDesc").textContent = s.description;
+
+      const p = document.getElementById("heroPrimary");
+      p.textContent = s.primary.label;
+      p.href = s.primary.href;
+      p.target = s.primary.external ? "_blank" : "_self";
+
+      const sec = document.getElementById("heroSecondary");
+      sec.textContent = s.secondary.label;
+      sec.href = s.secondary.href;
+
+      heroImages.querySelectorAll("img").forEach((img, i) => img.classList.toggle("is-active", i === currentSlide));
+
+      heroDots.innerHTML = heroSlides.map((_, idx) =>
+        `<button type="button" aria-label="Slide ${idx + 1}" class="h-2.5 rounded-full transition-all duration-300 ${idx === currentSlide ? "w-8 bg-amber-400" : "w-2.5 bg-white/45"}" onclick="goSlide(${idx})"></button>`
+      ).join("");
+    }
+
+    function goSlide(idx) {
+      currentSlide = (idx + heroSlides.length) % heroSlides.length;
+      renderHero();
+    }
+
+    let autoSlideTimer = null;
+    function startAutoSlide() {
+      stopAutoSlide();
+      autoSlideTimer = setInterval(() => goSlide(currentSlide + 1), 4500);
+    }
+    function stopAutoSlide() {
+      if (autoSlideTimer) clearInterval(autoSlideTimer);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoSlide();
+      else startAutoSlide();
+    });
+
+    renderHero();
+    startAutoSlide();
+
+    document.getElementById("glanceGrid").innerHTML = glanceStats.map(stat => `
+      <div class="rounded-2xl bg-slate-50 p-4 text-center sm:p-5">
+        <p class="text-2xl font-bold text-teal-800">${stat.value}</p>
+        <p class="mt-1 text-sm font-medium text-slate-600">${stat.title}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("systemsGrid").innerHTML = activeSystems.map(item => `
+      <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-teal-400 hover:text-teal-800 sm:text-base">
+        <span>${item.title}</span>
+        <span class="shrink-0 text-teal-700">→</span>
+      </a>
+    `).join("");
+
+    const newsMarkup = newsItems.map(n => `
+      <li><a href="${n.href}" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-medium text-slate-900 hover:border-teal-400 hover:text-teal-800">${n.title}</a></li>
+    `).join("");
+    document.getElementById("newsTrack").innerHTML = `<ul class="space-y-3">${newsMarkup}</ul><ul class="space-y-3" aria-hidden="true">${newsMarkup}</ul>`;
+
+    document.getElementById("socialSidebar").innerHTML = socialItems.map(([label, sub, href, color, icon]) => `
+      <a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}: ${sub}" class="sidebar-link block rounded-l-full">
+        <div class="sidebar-pill flex h-12 items-center overflow-hidden rounded-l-full shadow-md" style="background:${color}">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center text-base font-bold text-white">${icon}</span>
+          <span class="sidebar-label flex min-w-0 flex-col pr-4 whitespace-nowrap text-white">
+            <span class="text-sm font-semibold leading-tight">${label}</span>
+            <span class="text-xs leading-tight text-white/85">${sub}</span>
+          </span>
+        </div>
+      </a>
+    `).join("");
+
+    const searchToggle = document.getElementById("searchToggle");
+    const searchBarWrap = document.getElementById("searchBarWrap");
+    const siteSearchInput = document.getElementById("siteSearchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    searchToggle.addEventListener("click", () => {
+      searchBarWrap.classList.toggle("hidden");
+      if (!searchBarWrap.classList.contains("hidden")) siteSearchInput.focus();
+    });
+
+    siteSearchInput.addEventListener("input", () => {
+      const q = siteSearchInput.value.trim().toLowerCase();
+      if (!q) { searchResults.classList.add("hidden"); return; }
+      const matches = searchableItems.filter(i => i.label.toLowerCase().includes(q));
+      searchResults.innerHTML = matches.length
+        ? matches.map(m => `<a href="${m.href}" class="block border-b border-slate-100 px-4 py-3 text-sm text-slate-800 last:border-b-0 hover:bg-teal-50 hover:text-teal-800">${m.label}</a>`).join("")
+        : `<p class="px-4 py-3 text-sm text-slate-500">No matching section found.</p>`;
+      searchResults.classList.remove("hidden");
+    });
+
+    searchResults.addEventListener("click", () => {
+      searchResults.classList.add("hidden");
+      searchBarWrap.classList.add("hidden");
+      siteSearchInput.value = "";
+    });
+
+    const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+    const mobileMenuClose = document.getElementById("mobileMenuClose");
+    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+    const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+
+    function setMobileMenu(open) {
+      mobileNavDrawer.classList.toggle("is-open", open);
+      mobileMenuToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("overflow-hidden", open);
+    }
+
+    mobileMenuToggle?.addEventListener("click", () => setMobileMenu(true));
+    mobileMenuClose?.addEventListener("click", () => setMobileMenu(false));
+    mobileNavBackdrop?.addEventListener("click", () => setMobileMenu(false));
+    mobileNavDrawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMobileMenu(false)));
+  </script>
+</body>
+</html>
