@@ -125,7 +125,7 @@
         {
             rollNo: "149606",
             course: "SSC",
-            examType: "2",
+            examType: "1",
             year: "2025",
             regNo: "10052-22134-2023",
             sessionLabel: "SECONDARY SCHOOL CERTIFICATE (ANNUAL) EXAMINATION,2025",
