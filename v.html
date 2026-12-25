@@ -124,6 +124,13 @@
             lblError.innerText = "";
             return true;
         }
+		function getResultTargetPage(examType) {
+            var val = String(examType || "").trim();
+            if (val === "2" || /^part\s*-?\s*(ii|2)$/i.test(val)) {
+                return "result2.html";
+            }
+            return "result1.html";
+        }
 
         function handleFormSubmit(event) {
             if (!Validate1()) {
@@ -176,6 +183,16 @@
             try {
                 sessionStorage.setItem("bise_selected_student", JSON.stringify(student));
             } catch (e) {}
+
+			            var targetPage = getResultTargetPage(student.examType || examType);
+
+            renderCaptcha();
+            document.getElementById("txtCaptcha").value = "";
+            window.location.href = targetPage + "?rollNo=" + encodeURIComponent(student.rollNo) +
+                "&course=" + encodeURIComponent(student.course) +
+                "&examType=" + encodeURIComponent(student.examType) +
+                "&year=" + encodeURIComponent(student.year || examYear);
+
 
             renderCaptcha();
             document.getElementById("txtCaptcha").value = "";
