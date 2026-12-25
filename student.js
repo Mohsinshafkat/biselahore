@@ -283,7 +283,79 @@
                 { name: "PHYSICS", maxMarks: "200", obtained: "170", grade: "A+", percentile: "85%", status: "PASS" },
                 { name: "CHEMISTRY", maxMarks: "200", obtained: "183", grade: "A+", percentile: "92%", status: "PASS" }
             ]
-        },      
+        },   
+
+             {
+            rollNo: "515776",
+            course: "HSSC",
+            examType: "2",
+            year: "2024",
+            regNo: "10354-21265-2024",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
+            group: "PRE-MEDICAL",
+            name: "MUHAMMAD ASAD FAROOQ",
+            cnic: "NA",
+            fatherName: "MUHAMMAD AMEER",
+            fatherCnic: "NA",
+            dob: "09/11/2007",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-12-2024",
+            photo: "Images/515776.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "770",
+            percentage: "70.00%",
+            grade: "A",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Seven Hundred and Seventy.",
+            subjects: [
+                { name: "URDU", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "ENGLISH", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "35", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "35", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "BIOLOGY", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "PHYSICS", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
+                { name: "CHEMISTRY", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" }
+            ]
+        },
+
+        {
+            rollNo: "515777",
+            course: "SSC",
+            examType: "2",
+            year: "2026",
+            regNo: "10374-21276-2026",
+            sessionLabel: "SECONDARY SCHOOL CERTIFICATE (10TH CLASS) (ANNUAL) EXAMINATION, 2026",
+            group: "SCIENCE",
+            name: "MUHAMMAD REHAN",
+            cnic: "NA",
+            fatherName: "MUHAMMAD RAMZAN",
+            fatherCnic: "NA",
+            dob: "27/07/2008",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-08-2026",
+            photo: "Images/515777.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "720",
+            percentage: "65.45%",
+            grade: "B",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Seven Hundred and Twenty.",
+            subjects: [
+                { name: "ENGLISH (COMPULSORY)", maxMarks: "150", obtained: "98", grade: "B", percentile: "65%", status: "PASS" },
+                { name: "URDU (COMPULSORY)", maxMarks: "150", obtained: "102", grade: "B", percentile: "68%", status: "PASS" },
+                { name: "ISLAMIYAT (COMPULSORY)", maxMarks: "100", obtained: "68", grade: "B", percentile: "68%", status: "PASS" },
+                { name: "PAKISTAN STUDIES (COMPULSORY)", maxMarks: "100", obtained: "66", grade: "B", percentile: "66%", status: "PASS" },
+                { name: "MATHEMATICS (COMPULSORY)", maxMarks: "150", obtained: "96", grade: "B", percentile: "64%", status: "PASS" },
+                { name: "BIOLOGY", maxMarks: "150", obtained: "99", grade: "B", percentile: "66%", status: "PASS" },
+                { name: "PHYSICS", maxMarks: "150", obtained: "95", grade: "B", percentile: "63%", status: "PASS" },
+                { name: "CHEMISTRY", maxMarks: "150", obtained: "96", grade: "B", percentile: "64%", status: "PASS" }
+            ]
+        },
+
+        
+        
         {
             rollNo: "509703",
             course: "SSC",
