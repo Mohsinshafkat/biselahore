@@ -218,6 +218,75 @@
                 computer: [38, 32, 41, 111, "74.00", "C+", "PASS"]
             }
         },
+        
+                {
+            rollNo: "548832",
+            course: "HSSC",
+            examType: "1",
+            year: "2023",
+            regNo: "10354-21112-2023",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE PART-I (ANNUAL) EXAMINATION, 2023",
+            group: "PRE-MEDICAL",
+            name: "QAVI ABBAS",
+            cnic: "35202-4411223-5",
+            fatherName: "MUHAMMAD AMIN",
+            fatherCnic: "35202-8877112-3",
+            dob: "10/12/2004",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-10-2023",
+            photo: "Images/548832.jpg",
+            maxTotal: "600",
+            totalMarks: "600",
+            obtainedMarks: "492",
+            percentage: "82.00%",
+            grade: "A",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Four Hundred and Ninety Two.",
+            subjects: [
+                { name: "URDU-I", thMax: "100", prMax: "--", totalMax: "100", th1: "92", th2: "--", pr2: "--", totalObt: "92", percentile: "92.00", grade: "A", status: "PASS" },
+                { name: "ENGLISH-I", thMax: "100", prMax: "--", totalMax: "100", th1: "94", th2: "--", pr2: "--", totalObt: "94", percentile: "94.00", grade: "A", status: "PASS" },
+                { name: "ISLAMIC EDUCATION-I", thMax: "25", prMax: "--", totalMax: "25", th1: "22", th2: "--", pr2: "--", totalObt: "22", percentile: "88.00", grade: "A", status: "PASS" },
+                { name: "PAKISTAN STUDIES-I", thMax: "25", prMax: "--", totalMax: "25", th1: "21", th2: "--", pr2: "--", totalObt: "21", percentile: "84.00", grade: "A", status: "PASS" },
+                { name: "BIOLOGY-I", thMax: "85", prMax: "15", totalMax: "100", th1: "90", th2: "--", pr2: "--", totalObt: "90", percentile: "90.00", grade: "A", status: "PASS" },
+                { name: "PHYSICS-I", thMax: "85", prMax: "15", totalMax: "100", th1: "84", th2: "--", pr2: "--", totalObt: "84", percentile: "84.00", grade: "B+", status: "PASS" },
+                { name: "CHEMISTRY-I", thMax: "85", prMax: "15", totalMax: "100", th1: "89", th2: "--", pr2: "--", totalObt: "89", percentile: "89.00", grade: "A", status: "PASS" }
+            ]
+        },
+        {
+            rollNo: "648832",
+            course: "HSSC",
+            examType: "2",
+            year: "2024",
+            regNo: "10354-21112-2024",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
+            group: "PRE-MEDICAL",
+            name: "QAVI ABBAS",
+            cnic: "35202-4411223-5",
+            fatherName: "MUHAMMAD AMIN",
+            fatherCnic: "35202-8877112-3",
+            dob: "10/12/2004",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-12-2024",
+            photo: "Images/648832.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "1000",
+            percentage: "90.91%",
+            grade: "A",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks One Thousand.",
+            subjects: [
+                { name: "URDU", maxMarks: "200", obtained: "185", grade: "A", percentile: "92.50", status: "PASS" },
+                { name: "ENGLISH", maxMarks: "200", obtained: "190", grade: "A", percentile: "95.00", status: "PASS" },
+                { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "45", grade: "A", percentile: "90.00", status: "PASS" },
+                { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "43", grade: "A", percentile: "86.00", status: "PASS" },
+                { name: "BIOLOGY", maxMarks: "200", obtained: "184", grade: "A", percentile: "92.00", status: "PASS" },
+                { name: "PHYSICS", maxMarks: "200", obtained: "172", grade: "B+", percentile: "86.00", status: "PASS" },
+                { name: "CHEMISTRY", maxMarks: "200", obtained: "181", grade: "A", percentile: "90.50", status: "PASS" }
+            ]
+        },
+
+        
         {
             rollNo: "509703",
             course: "SSC",
