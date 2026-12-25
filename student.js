@@ -880,14 +880,14 @@
             fatherCnic: rec.fatherCnic,
             dob: rec.dob,
             institution: rec.institution,
-            photo: "Images/" + rec.rollNo + ".jpg",
+            photo: rec.photo || ("Images/" + rec.rollNo + ".jpg"),
             resultDate: rec.resultDate,
             maxTotal: rec.maxTotal,
             obtainedMarks: rec.obtainedMarks,
             grade: rec.grade,
             status: rec.status,
             summaryText: rec.summaryText,
-            subjects: buildSubjects(rec.scores)
+            subjects: Array.isArray(rec.subjects) ? rec.subjects : (rec.scores ? buildSubjects(rec.scores) : [])
         };
     });
 })();
