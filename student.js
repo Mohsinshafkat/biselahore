@@ -228,7 +228,7 @@
             sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE PART-I (ANNUAL) EXAMINATION, 2023",
             group: "PRE-MEDICAL",
             name: "QAVI ABBAS",
-            cnic: "35202-4411223-5",
+            cnic: "NA",
             fatherName: "MUHAMMAD AMIN",
             fatherCnic: "NA",
             dob: "10/12/2004",
