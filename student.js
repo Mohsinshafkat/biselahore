@@ -952,6 +952,12 @@
             photo: rec.photo || ("Images/" + rec.rollNo + ".jpg"),
             resultDate: rec.resultDate,
             maxTotal: rec.maxTotal,
+            totalMarks: rec.totalMarks || rec.maxTotal || "",
+            percentage: rec.percentage || (function () {
+                var t = parseFloat(rec.totalMarks || rec.maxTotal);
+                var o = parseFloat(rec.obtainedMarks);
+                return (!isNaN(t) && t > 0 && !isNaN(o)) ? ((o / t) * 100).toFixed(2) + "%" : "";
+            })(),
             obtainedMarks: rec.obtainedMarks,
             grade: rec.grade,
             status: rec.status,
