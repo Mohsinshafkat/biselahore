@@ -29,18 +29,19 @@
             z-index: 1;
         }
 
-        .sheet-wrapper::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: url('Images/back-logo.jpg');
-            background-position: center 54%;
-            background-repeat: no-repeat;
-            background-size: 360px auto;
-            opacity: 0.14;
-            pointer-events: none;
-            z-index: 0;
-        }
+.sheet-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('Images/back-logo.jpg');
+    background-position: center 54%;
+    background-repeat: no-repeat;
+    background-size: 440px auto;
+    opacity: 0.24;
+    pointer-events: none;
+    z-index: 0;
+}
+
 
         .sheet-content {
             position: relative;
@@ -185,10 +186,9 @@
             width: 96px;
             height: 98px;
             object-fit: cover;
-            border: 1px solid #999;
+            border: none;
             display: block;
         }
-
         .table-responsive {
             width: 100%;
             overflow-x: auto;
@@ -363,7 +363,7 @@
             }
 
             .sheet-wrapper::before {
-                background-size: 240px auto;
+                background-size: 300px auto;
                 background-position: center 56%;
             }
 
@@ -526,14 +526,15 @@
 
                 <div class="top-meta-row">
                     <div class="meta-col">
-                        <label id="lblRollNo0" style="font-weight: bold;">Roll No:</label>
+                        <label id="lblRollNo0" style="font-weight: normal;">Roll No:</label>
                         <label id="lblRollNoval" class="meta-underline"></label>
+
                     </div>
                     <div class="mono-wrap">
                         <img id="ImgBoard" src="Images/mono.jpg" alt="BISE Lahore Logo" />
                     </div>
                     <div class="meta-col right">
-                        <label style="font-weight: bold;">Registration No:</label>
+                        <label style="font-weight: normal;">Registration No:</label>
                         <label id="lblRegNum" class="meta-underline"></label>
                     </div>
                 </div>
