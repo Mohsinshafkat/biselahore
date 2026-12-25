@@ -218,39 +218,39 @@
                 computer: [38, 32, 41, 111, "74.00", "C+", "PASS"]
             }
         },
-        
-        {
-  "rollNo": "515479",
-  "course": "HSSC",
-  "examType": "1",
-  "year": "2023",
-  "regNo": "10354-21112-2023",
-  "sessionLabel": "HIGHER SECONDARY SCHOOL CERTIFICATE PART-I (ANNUAL) EXAMINATION, 2023",
-  "group": "PRE-MEDICAL",
-  "name": "QAVI ABBAS",
-  "cnic": "35202-4411223-5",
-  "fatherName": "MUHAMMAD AMIN",
-  "fatherCnic": "NA",
-  "dob": "10/12/2004",
-  "institution": "GOVT HIGHER SECONDARY SCHOOL LAHORE",
-  "resultDate": "15-10-2023",
-  "photo": "Images/515479.jpg",
-  "maxMarks": 550,
-  "obtainedMarks": 504,
-  "percentage": "91.64%",
-  "grade": "A+",
-  "status": "PASS",
-  "summaryText": "The candidate has Passed and obtained Marks Five Hundred Four",
-  "subjects": [
-    { "subject": "URDU-I", "theoryMax": 100, "practicalMax": null, "totalMax": 100, "theory1Obt": 87, "theory2Obt": null, "practicalObt": null, "totalObt": 87, "percentile": "87%", "grade": "A+", "status": "PASS" },
-    { "subject": "ENGLISH-I", "theoryMax": 100, "practicalMax": null, "totalMax": 100, "theory1Obt": 86, "theory2Obt": null, "practicalObt": null, "totalObt": 86, "percentile": "86%", "grade": "A+", "status": "PASS" },
-    { "subject": "ISLAMIC EDUCATION-I", "theoryMax": 25, "practicalMax": null, "totalMax": 25, "theory1Obt": 23, "theory2Obt": null, "practicalObt": null, "totalObt": 23, "percentile": "92%", "grade": "A+", "status": "PASS" },
-    { "subject": "PAKISTAN STUDIES-I", "theoryMax": 25, "practicalMax": null, "totalMax": 25, "theory1Obt": 24, "theory2Obt": null, "practicalObt": null, "totalObt": 24, "percentile": "96%", "grade": "A+", "status": "PASS" },
-    { "subject": "BIOLOGY-I", "theoryMax": 85, "practicalMax": 15, "totalMax": 100, "theory1Obt": 85, "theory2Obt": null, "practicalObt": 13, "totalObt": 98, "percentile": "98%", "grade": "A+", "status": "PASS" },
-    { "subject": "PHYSICS-I", "theoryMax": 85, "practicalMax": 15, "totalMax": 100, "theory1Obt": 80, "theory2Obt": null, "practicalObt": 13, "totalObt": 93, "percentile": "93%", "grade": "A+", "status": "PASS" },
-    { "subject": "CHEMISTRY-I", "theoryMax": 85, "practicalMax": 15, "totalMax": 100, "theory1Obt": 81, "theory2Obt": null, "practicalObt": 12, "totalObt": 93, "percentile": "93%", "grade": "A+", "status": "PASS" }
-  ]
-}        
+                {
+            rollNo: "515479",
+            course: "HSSC",
+            examType: "1",
+            year: "2023",
+            regNo: "10354-21112-2023",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE PART-I (ANNUAL) EXAMINATION, 2023",
+            group: "PRE-MEDICAL",
+            name: "QAVI ABBAS",
+            cnic: "35202-4411223-5",
+            fatherName: "MUHAMMAD AMIN",
+            fatherCnic: "NA",
+            dob: "10/12/2004",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-10-2023",
+            photo: "Images/515479.jpg",
+            maxTotal: "550",
+            totalMarks: "550",
+            obtainedMarks: "504",
+            percentage: "91.64%",
+            grade: "A+",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Five Hundred Four.",
+            subjects: [
+                { name: "URDU-I", thMax: "100", prMax: "--", totalMax: "100", th1: "87", th2: "--", pr2: "--", totalObt: "87", percentile: "87%", grade: "A+", status: "PASS" },
+                { name: "ENGLISH-I", thMax: "100", prMax: "--", totalMax: "100", th1: "86", th2: "--", pr2: "--", totalObt: "86", percentile: "86%", grade: "A+", status: "PASS" },
+                { name: "ISLAMIC EDUCATION-I", thMax: "25", prMax: "--", totalMax: "25", th1: "23", th2: "--", pr2: "--", totalObt: "23", percentile: "92%", grade: "A+", status: "PASS" },
+                { name: "PAKISTAN STUDIES-I", thMax: "25", prMax: "--", totalMax: "25", th1: "24", th2: "--", pr2: "--", totalObt: "24", percentile: "96%", grade: "A+", status: "PASS" },
+                { name: "BIOLOGY-I", thMax: "85", prMax: "15", totalMax: "100", th1: "85", th2: "--", pr2: "13", totalObt: "98", percentile: "98%", grade: "A+", status: "PASS" },
+                { name: "PHYSICS-I", thMax: "85", prMax: "15", totalMax: "100", th1: "80", th2: "--", pr2: "13", totalObt: "93", percentile: "93%", grade: "A+", status: "PASS" },
+                { name: "CHEMISTRY-I", thMax: "85", prMax: "15", totalMax: "100", th1: "81", th2: "--", pr2: "12", totalObt: "93", percentile: "93%", grade: "A+", status: "PASS" }
+            ]
+        },        
         {
             rollNo: "648829",
             course: "HSSC",
