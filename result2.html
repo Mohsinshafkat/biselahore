@@ -830,11 +830,12 @@
             }
 
             var summaryRow = document.createElement("tr");
-            appendCell(summaryRow, "TOTAL / PERCENTAGE:", "col-center col-bold");
-            appendCell(summaryRow, student.totalMarks || "", "col-center col-bold");
-            appendCell(summaryRow, student.obtainedMarks || "", "col-center col-bold");
-            appendCell(summaryRow, pct, "col-center col-bold");
-            tbody.appendChild(summaryRow);
+                appendCell(summaryRow, "TOTAL / PERCENTAGE:", "col-center col-bold");
+                appendCell(summaryRow, student.totalMarks || student.maxTotal || "", "col-center col-bold");
+                appendCell(summaryRow, student.obtainedMarks || "", "col-center col-bold");
+                appendCell(summaryRow, pct, "col-center col-bold");
+                  tbody.appendChild(summaryRow);
+
 
             grid.appendChild(tbody);
         }
