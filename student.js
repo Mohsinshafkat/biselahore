@@ -317,7 +317,7 @@
         { name: "PHYSICS", maxMarks: "200", obtained: "162", grade: "A+", percentile: "81%", status: "PASS" },
         { name: "CHEMISTRY", maxMarks: "200", obtained: "159", grade: "A", percentile: "80%", status: "PASS" }
     ]
-}
+},
 
 
         {
