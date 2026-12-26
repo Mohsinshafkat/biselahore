@@ -285,40 +285,39 @@
             ]
         },   
 
-            {
-    rollNo: "515776",
-    course: "HSSC",
-    examType: "2",
-    year: "2024",
-    regNo: "10354-21265-2024",
-    sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
-    group: "PRE-MEDICAL",
-    name: "MUHAMMAD ASAD FAROOQ",
-    cnic: "NA",
-    fatherName: "MUHAMMAD AMEER",
-    fatherCnic: "NA",
-    dob: "09/11/2007",
-    institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
-    resultDate: "15-12-2024",
-    photo: "Images/515776.jpg",
-    maxTotal: "1100",
-    totalMarks: "1100",
-    obtainedMarks: "882",
-    percentage: "80.18%",
-    grade: "A+",
-    status: "PASS",
-    summaryText: "The candidate has Passed and obtained Marks Eight Hundred and Eighty Two.",
-    subjects: [
-        { name: "URDU", maxMarks: "200", obtained: "161", grade: "A+", percentile: "81%", status: "PASS" },
-        { name: "ENGLISH", maxMarks: "200", obtained: "163", grade: "A+", percentile: "82%", status: "PASS" },
-        { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "41", grade: "A+", percentile: "82%", status: "PASS" },
-        { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "42", grade: "A+", percentile: "84%", status: "PASS" },
-        { name: "BIOLOGY", maxMarks: "200", obtained: "154", grade: "A", percentile: "77%", status: "PASS" },
-        { name: "PHYSICS", maxMarks: "200", obtained: "162", grade: "A+", percentile: "81%", status: "PASS" },
-        { name: "CHEMISTRY", maxMarks: "200", obtained: "159", grade: "A", percentile: "80%", status: "PASS" }
-    ]
-},
-
+          {
+            rollNo: "515776",
+            course: "HSSC",
+            examType: "2",
+            year: "2024",
+            regNo: "10354-21265-2024",
+            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
+            group: "PRE-MEDICAL",
+            name: "MUHAMMAD ASAD FAROOQ",
+            cnic: "NA",
+            fatherName: "MUHAMMAD AMEER",
+            fatherCnic: "NA",
+            dob: "09-11-07",
+            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+            resultDate: "15-12-2024",
+            photo: "Images/515776.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "1010",
+            percentage: "91.82%",
+            grade: "A+",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks One Thousand and Ten.",
+            subjects: [
+                { name: "URDU", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "184", totalObt: "184", percentile: "92%", grade: "A+", status: "PASS" },
+                { name: "ENGLISH", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "183", totalObt: "183", percentile: "92%", grade: "A+", status: "PASS" },
+                { name: "ISLAMIC EDUCATION", thMax: "--", prMax: "--", totalMax: "50", th1: "--", th2: "--", pr2: "--", maxMarks: "50", obtained: "43", totalObt: "43", percentile: "86%", grade: "A+", status: "PASS" },
+                { name: "PAKISTAN STUDIES", thMax: "--", prMax: "--", totalMax: "50", th1: "--", th2: "--", pr2: "--", maxMarks: "50", obtained: "42", totalObt: "42", percentile: "84%", grade: "A+", status: "PASS" },
+                { name: "BIOLOGY", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "184", totalObt: "184", percentile: "92%", grade: "A+", status: "PASS" },
+                { name: "PHYSICS", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "189", totalObt: "189", percentile: "95%", grade: "A+", status: "PASS" },
+                { name: "CHEMISTRY", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "185", totalObt: "185", percentile: "93%", grade: "A+", status: "PASS" }
+            ]
+        },
 
         {
             rollNo: "515777",
