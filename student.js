@@ -285,39 +285,40 @@
             ]
         },   
 
-             {
-            rollNo: "515776",
-            course: "HSSC",
-            examType: "2",
-            year: "2024",
-            regNo: "10354-21265-2024",
-            sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
-            group: "PRE-MEDICAL",
-            name: "MUHAMMAD ASAD FAROOQ",
-            cnic: "NA",
-            fatherName: "MUHAMMAD AMEER",
-            fatherCnic: "NA",
-            dob: "09/11/2007",
-            institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
-            resultDate: "15-12-2024",
-            photo: "Images/515776.jpg",
-            maxTotal: "1100",
-            totalMarks: "1100",
-            obtainedMarks: "770",
-            percentage: "70.00%",
-            grade: "A",
-            status: "PASS",
-            summaryText: "The candidate has Passed and obtained Marks Seven Hundred and Seventy.",
-            subjects: [
-                { name: "URDU", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "ENGLISH", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "35", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "35", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "BIOLOGY", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "PHYSICS", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" },
-                { name: "CHEMISTRY", maxMarks: "200", obtained: "140", grade: "A", percentile: "70%", status: "PASS" }
-            ]
-        },
+            {
+    rollNo: "515776",
+    course: "HSSC",
+    examType: "2",
+    year: "2024",
+    regNo: "10354-21265-2024",
+    sessionLabel: "HIGHER SECONDARY SCHOOL CERTIFICATE (12TH CLASS) (SECOND ANNUAL) EXAMINATION, 2024",
+    group: "PRE-MEDICAL",
+    name: "MUHAMMAD ASAD FAROOQ",
+    cnic: "NA",
+    fatherName: "MUHAMMAD AMEER",
+    fatherCnic: "NA",
+    dob: "09/11/2007",
+    institution: "GOVT HIGHER SECONDARY SCHOOL LAHORE",
+    resultDate: "15-12-2024",
+    photo: "Images/515776.jpg",
+    maxTotal: "1100",
+    totalMarks: "1100",
+    obtainedMarks: "882",
+    percentage: "80.18%",
+    grade: "A+",
+    status: "PASS",
+    summaryText: "The candidate has Passed and obtained Marks Eight Hundred and Eighty Two.",
+    subjects: [
+        { name: "URDU", maxMarks: "200", obtained: "161", grade: "A+", percentile: "81%", status: "PASS" },
+        { name: "ENGLISH", maxMarks: "200", obtained: "163", grade: "A+", percentile: "82%", status: "PASS" },
+        { name: "ISLAMIC EDUCATION", maxMarks: "50", obtained: "41", grade: "A+", percentile: "82%", status: "PASS" },
+        { name: "PAKISTAN STUDIES", maxMarks: "50", obtained: "42", grade: "A+", percentile: "84%", status: "PASS" },
+        { name: "BIOLOGY", maxMarks: "200", obtained: "154", grade: "A", percentile: "77%", status: "PASS" },
+        { name: "PHYSICS", maxMarks: "200", obtained: "162", grade: "A+", percentile: "81%", status: "PASS" },
+        { name: "CHEMISTRY", maxMarks: "200", obtained: "159", grade: "A", percentile: "80%", status: "PASS" }
+    ]
+}
+
 
         {
             rollNo: "515777",
@@ -352,9 +353,7 @@
                 { name: "PHYSICS", maxMarks: "150", obtained: "95", grade: "B", percentile: "63%", status: "PASS" },
                 { name: "CHEMISTRY", maxMarks: "150", obtained: "96", grade: "B", percentile: "64%", status: "PASS" }
             ]
-        },
-
-        
+        },     
         
         {
             rollNo: "509703",
