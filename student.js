@@ -154,6 +154,8 @@
                 computer: [42, 34, 47, 123, "82.00", "B+", "PASS"]
             }
         },
+
+        
         {
             rollNo: "509701",
             course: "SSC",
@@ -219,7 +221,77 @@
             }
         },
                 {
-            rollNo: "515479",
+            rollNo: "638492",
+            course: "SSC",
+            examType: "2",
+            year: "2013",
+            regNo: "32850-21112-2011",
+            sessionLabel: "SECONDARY SCHOOL CERTIFICATE (ANNUAL) EXAMINATION, 2013",
+            group: "SCIENCE",
+            name: "IMRAN KHAN",
+            cnic: "NA",
+            fatherName: "SAID UR RAHMAN",
+            fatherCnic: "NA",
+            dob: "16/03/1997",
+            institution: "GOVT HIGH SECONDARY SCHOOL, LAHORE",
+            resultDate: "12-11-2013",
+            photo: "Images/638492.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "1048",
+            percentage: "95.27%",
+            grade: "A+",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks One Thousand and Forty Eight.",
+            subjects: [
+                { name: "ENGLISH", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "143", totalObt: "143", percentile: "95.33%", grade: "A+", status: "PASS" },
+                { name: "URDU", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "135", totalObt: "135", percentile: "90.00%", grade: "A+", status: "PASS" },
+                { name: "ISLAMIYAT", thMax: "--", prMax: "--", totalMax: "100", th1: "--", th2: "--", pr2: "--", maxMarks: "100", obtained: "96", totalObt: "96", percentile: "96.00%", grade: "A+", status: "PASS" },
+                { name: "PAKISTAN STUDIES", thMax: "--", prMax: "--", totalMax: "100", th1: "--", th2: "--", pr2: "--", maxMarks: "100", obtained: "89", totalObt: "89", percentile: "89.00%", grade: "A+", status: "PASS" },
+                { name: "MATHEMATICS", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "148", totalObt: "148", percentile: "98.67%", grade: "A+", status: "PASS" },
+                { name: "BIOLOGY", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "146", totalObt: "146", percentile: "97.33%", grade: "A+", status: "PASS" },
+                { name: "PHYSICS", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "147", totalObt: "147", percentile: "98.00%", grade: "A+", status: "PASS" },
+                { name: "CHEMISTRY", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "144", totalObt: "144", percentile: "96.00%", grade: "A+", status: "PASS" }
+            ]
+        },
+        {
+            rollNo: "574713",
+            course: "HSSC",
+            examType: "2",
+            year: "2015",
+            regNo: "10354-21112-2013",
+            sessionLabel: "INTERMEDIATE (ANNUAL) EXAMINATION, 2015",
+            group: "PRE-ENGINEERING",
+            name: "MUHAMMAD WAQAS TAYYAB",
+            cnic: "NA",
+            fatherName: "MUHAMMAD TAYYAB QASMI",
+            fatherCnic: "NA",
+            dob: "NA",
+            institution: "GOVT HIGH SCHOOL SECONDARY, LAHORE",
+            resultDate: "12-12-2015",
+            photo: "Images/574713.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "904",
+            percentage: "82.18%",
+            grade: "A",
+            internalGrade: "A+",
+            externalGrade: "A",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Nine Hundred and Four.",
+            subjects: [
+                { name: "URDU", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "168", totalObt: "168", percentile: "84.00%", grade: "B+", status: "PASS" },
+                { name: "ENGLISH", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "168", totalObt: "168", percentile: "84.00%", grade: "B+", status: "PASS" },
+                { name: "ISLAMIC EDUCATION", thMax: "--", prMax: "--", totalMax: "50", th1: "--", th2: "--", pr2: "--", maxMarks: "50", obtained: "42", totalObt: "42", percentile: "84.00%", grade: "B+", status: "PASS" },
+                { name: "PAKISTAN STUDIES", thMax: "--", prMax: "--", totalMax: "50", th1: "--", th2: "--", pr2: "--", maxMarks: "50", obtained: "42", totalObt: "42", percentile: "84.00%", grade: "B+", status: "PASS" },
+                { name: "MATHEMATICS", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "174", totalObt: "174", percentile: "87.00%", grade: "A", status: "PASS" },
+                { name: "PHYSICS", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "167", totalObt: "167", percentile: "83.50%", grade: "B+", status: "PASS" },
+                { name: "CHEMISTRY", thMax: "--", prMax: "--", totalMax: "200", th1: "--", th2: "--", pr2: "--", maxMarks: "200", obtained: "143", totalObt: "143", percentile: "71.50%", grade: "C+", status: "PASS" }
+            ]
+        },
+        
+                {
+            rollNo: "51547",
             course: "HSSC",
             examType: "1",
             year: "2023",
@@ -252,7 +324,7 @@
             ]
         },        
         {
-            rollNo: "648829",
+            rollNo: "64882",
             course: "HSSC",
             examType: "2",
             year: "2024",
@@ -286,7 +358,7 @@
         },   
 
           {
-            rollNo: "515776",
+            rollNo: "51577",
             course: "HSSC",
             examType: "2",
             year: "2024",
@@ -320,7 +392,7 @@
         },
 
         {
-            rollNo: "515777",
+            rollNo: "51577",
             course: "SSC",
             examType: "2",
             year: "2026",
