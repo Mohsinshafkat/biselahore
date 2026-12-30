@@ -425,6 +425,42 @@
                 { name: "CHEMISTRY", maxMarks: "150", obtained: "96", grade: "B", percentile: "64%", status: "PASS" }
             ]
         },     
+
+        {
+            rollNo: "536874",
+            course: "SSC",
+            examType: "2",
+            year: "2020",
+            regNo: "35874-27477-1033",
+            sessionLabel: "SECONDARY SCHOOL CERTIFICATE (ANNUAL) EXAMINATION, 2020",
+            group: "SCIENCE",
+            name: "MAJID MASIH",
+            cnic: "NA",
+            fatherName: "JAVEED MASIH",
+            fatherCnic: "NA",
+            dob: "20/04/1992",
+            institution: "GOVT HIGH SCHOOL, LAHORE",
+            resultDate: "NA",
+            photo: "Images/536874.jpg",
+            maxTotal: "1100",
+            totalMarks: "1100",
+            obtainedMarks: "897",
+            percentage: "81.5%",
+            grade: "A+",
+            status: "PASS",
+            summaryText: "The candidate has Passed and obtained Marks Eight Hundred and Ninety Seven.",
+            subjects: [
+                { name: "ENGLISH", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "124", totalObt: "124", percentile: "82.67%", grade: "A+", status: "PASS" },
+                { name: "URDU", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "118", totalObt: "118", percentile: "78.67%", grade: "A", status: "PASS" },
+                { name: "ISLAMIYAT", thMax: "--", prMax: "--", totalMax: "100", th1: "--", th2: "--", pr2: "--", maxMarks: "100", obtained: "84", totalObt: "84", percentile: "84.00%", grade: "A+", status: "PASS" },
+                { name: "PAKISTAN STUDIES", thMax: "--", prMax: "--", totalMax: "100", th1: "--", th2: "--", pr2: "--", maxMarks: "100", obtained: "79", totalObt: "79", percentile: "79.00%", grade: "A", status: "PASS" },
+                { name: "MATHEMATICS", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "129", totalObt: "129", percentile: "86.00%", grade: "A+", status: "PASS" },
+                { name: "BIOLOGY", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "121", totalObt: "121", percentile: "80.67%", grade: "A+", status: "PASS" },
+                { name: "PHYSICS", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "123", totalObt: "123", percentile: "82.00%", grade: "A+", status: "PASS" },
+                { name: "CHEMISTRY", thMax: "--", prMax: "--", totalMax: "150", th1: "--", th2: "--", pr2: "--", maxMarks: "150", obtained: "119", totalObt: "119", percentile: "79.33%", grade: "A", status: "PASS" }
+            ]
+        },
+
         
         {
             rollNo: "509703",
